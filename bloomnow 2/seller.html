@@ -11,32 +11,32 @@
   <script src="assets/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="assets/css/theme.css" />
 </head>
-<body class="bg-[#FFFFFF] text-[#000000]">
+<body class="bg-[#FFFAF4] text-[#3A391E]">
   <div id="app-header"></div>
 
 
   <main id="sellerPageRoot" class="max-w-7xl mx-auto px-3.5 sm:px-6 page-shell"></main>
 
   <!-- Create / Edit Seller Product Modal -->
-  <div id="sellerProductModal" class="hidden fixed inset-0 z-50 bg-[#000000]/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto border border-[#E4E4E4] shadow-float my-auto modal-panel">
-      <div class="sticky top-0 bg-white px-6 py-4 border-b border-[#E4E4E4] flex items-center justify-between">
-        <h3 id="spModalTitle" class="text-xl font-serif text-[#000000]">Đăng sản phẩm mới</h3>
-        <button type="button" onclick="closeSellerProductModal()" class="w-8 h-8 flex items-center justify-center rounded-full border border-[#E4E4E4] text-[#6B6B6B] hover:text-[#000000]">
+  <div id="sellerProductModal" class="hidden fixed inset-0 z-50 bg-[#3A391E]/42 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto border border-[#E9E1D2] shadow-float my-auto modal-panel">
+      <div class="sticky top-0 bg-white px-6 py-4 border-b border-[#E9E1D2] flex items-center justify-between">
+        <h3 id="spModalTitle" class="text-xl font-serif text-[#3A391E]">Đăng sản phẩm mới</h3>
+        <button type="button" onclick="closeSellerProductModal()" class="w-8 h-8 flex items-center justify-center rounded-full border border-[#E9E1D2] text-[#6F6A40] hover:text-[#3A391E]">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
         </button>
       </div>
       <form onsubmit="saveSellerProduct(event)" class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
         <div class="sm:col-span-2">
-          <label class="block text-[11px] text-[#6B6B6B] mb-1">Tên sản phẩm *</label>
+          <label class="block text-[11px] text-[#6F6A40] mb-1">Tên sản phẩm *</label>
           <input id="spName" type="text" required placeholder="VD: Bánh Su Kem Vỏ Giòn Matcha (Hộp 4 cái)" class="bn-input" />
         </div>
         <div>
-          <label class="block text-[11px] text-[#6B6B6B] mb-1">Mã SKU *</label>
+          <label class="block text-[11px] text-[#6F6A40] mb-1">Mã SKU *</label>
           <input id="spSku" type="text" required class="bn-input font-mono uppercase" />
         </div>
         <div>
-          <label class="block text-[11px] text-[#6B6B6B] mb-1">Danh mục</label>
+          <label class="block text-[11px] text-[#6F6A40] mb-1">Danh mục</label>
           <select id="spCategory" class="bn-input">
             <option value="banh-me">Bánh ra lò theo mẻ</option>
             <option value="banh-kem">Bánh kem thiết kế</option>
@@ -46,23 +46,23 @@
           </select>
         </div>
         <div>
-          <label class="block text-[11px] text-[#6B6B6B] mb-1">Giá bán niêm yết (VNĐ) *</label>
+          <label class="block text-[11px] text-[#6F6A40] mb-1">Giá bán niêm yết (VNĐ) *</label>
           <input id="spPrice" type="number" min="10000" step="1000" required class="bn-input font-mono" />
         </div>
         <div>
-          <label class="block text-[11px] text-[#6B6B6B] mb-1">Giá vốn ước tính / phần (VNĐ) *</label>
+          <label class="block text-[11px] text-[#6F6A40] mb-1">Giá vốn ước tính / phần (VNĐ) *</label>
           <input id="spCost" type="number" min="0" step="1000" required class="bn-input font-mono" />
         </div>
         <div>
-          <label class="block text-[11px] text-[#6B6B6B] mb-1">Số lượng tồn kho *</label>
+          <label class="block text-[11px] text-[#6F6A40] mb-1">Số lượng tồn kho *</label>
           <input id="spStock" type="number" min="0" max="200" required class="bn-input font-mono" />
         </div>
         <div>
-          <label class="block text-[11px] text-[#6B6B6B] mb-1">Đơn vị tính</label>
+          <label class="block text-[11px] text-[#6F6A40] mb-1">Đơn vị tính</label>
           <input id="spUnit" type="text" value="phần" placeholder="hộp, bó, ổ, chai..." class="bn-input" />
         </div>
         <div>
-          <label class="block text-[11px] text-[#6B6B6B] mb-1">Khung giờ ra lò / cắm hoa</label>
+          <label class="block text-[11px] text-[#6F6A40] mb-1">Khung giờ ra lò / cắm hoa</label>
           <select id="spSlot" class="bn-input">
             <option value="07:30">07:30 (Mẻ sáng)</option>
             <option value="11:30">11:30 (Mẻ trưa)</option>
@@ -71,7 +71,7 @@
           </select>
         </div>
         <div>
-          <label class="block text-[11px] text-[#6B6B6B] mb-1">Đường cong trượt giá</label>
+          <label class="block text-[11px] text-[#6F6A40] mb-1">Đường cong trượt giá</label>
           <select id="spCurve" class="bn-input">
             <option value="heat">Bánh nóng</option>
             <option value="chilled">Bánh lạnh / Đồ uống</option>
@@ -79,36 +79,36 @@
           </select>
         </div>
         <div>
-          <label class="block text-[11px] text-[#6B6B6B] mb-1">Giá Sàn Mù (% giá gốc, ẩn với khách)</label>
+          <label class="block text-[11px] text-[#6F6A40] mb-1">Giá Sàn Mù (% giá gốc, ẩn với khách)</label>
           <input id="spFloorPct" type="number" min="50" max="95" value="72" class="bn-input font-mono" />
         </div>
         <div class="flex items-end">
-          <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[#E4E4E4] bg-[#FAFAFA] cursor-pointer w-full">
-            <input id="spIsEod" type="checkbox" class="accent-[#000000]" />
+          <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[#E9E1D2] bg-[#FFF6F2] cursor-pointer w-full">
+            <input id="spIsEod" type="checkbox" class="accent-[#B7B15A]" />
             <span>Gắn nhãn Ưu đãi cuối ngày -20%</span>
           </label>
         </div>
         <div class="sm:col-span-2">
-          <label class="block text-[11px] text-[#6B6B6B] mb-1">Đường dẫn ảnh (để trống sẽ dùng ảnh mẫu theo danh mục)</label>
+          <label class="block text-[11px] text-[#6F6A40] mb-1">Đường dẫn ảnh (để trống sẽ dùng ảnh mẫu theo danh mục)</label>
           <input id="spImage" type="url" placeholder="https://images.unsplash.com/..." class="bn-input" />
         </div>
         <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-[11px] text-[#6B6B6B] mb-1">Quy cách</label>
+            <label class="block text-[11px] text-[#6F6A40] mb-1">Quy cách</label>
             <input id="spSize" type="text" class="bn-input" />
           </div>
           <div>
-            <label class="block text-[11px] text-[#6B6B6B] mb-1">Hương vị / Tông màu</label>
+            <label class="block text-[11px] text-[#6F6A40] mb-1">Hương vị / Tông màu</label>
             <input id="spFlavor" type="text" class="bn-input" />
           </div>
           <div>
-            <label class="block text-[11px] text-[#6B6B6B] mb-1">Bảo quản</label>
+            <label class="block text-[11px] text-[#6F6A40] mb-1">Bảo quản</label>
             <input id="spStorage" type="text" class="bn-input" />
           </div>
         </div>
-        <div class="sm:col-span-2 flex justify-end gap-2 pt-3 border-t border-[#F0F0F0]">
-          <button type="button" onclick="closeSellerProductModal()" class="no-upper px-5 py-2.5 border border-[#E4E4E4] rounded-full font-medium">Hủy</button>
-          <button id="spSubmitBtn" type="submit" class="px-6 py-2.5 bg-[#000000] text-white hover:bg-[#333333] rounded-full font-medium">Lưu</button>
+        <div class="sm:col-span-2 flex justify-end gap-2 pt-3 border-t border-[#F3ECE0]">
+          <button type="button" onclick="closeSellerProductModal()" class="no-upper px-5 py-2.5 border border-[#E9E1D2] rounded-full font-medium">Hủy</button>
+          <button id="spSubmitBtn" type="submit" class="px-6 py-2.5 bg-[#EFA0A3] text-[#3B2022] hover:bg-[#E38B8F] rounded-full font-semibold">Lưu</button>
         </div>
       </form>
     </div>

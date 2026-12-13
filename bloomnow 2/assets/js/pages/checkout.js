@@ -87,14 +87,14 @@ function recalculateCheckout() {
     activeWrap.classList.add('hidden');
     authView.classList.remove('hidden');
     authView.innerHTML = `
-      <p class="text-[11px] uppercase tracking-[0.14em] text-[#6B6B6B]">Yêu cầu tài khoản người mua</p>
-      <h2 class="text-2xl font-serif text-[#000000]">Đăng nhập để khóa mẫu 10 phút và thanh toán</h2>
-      <p class="text-xs text-[#6B6B6B] max-w-md mx-auto leading-relaxed">
-        Giỏ hàng của bạn hiện có <strong class="text-[#000000]">${totalQty} sản phẩm</strong> và vẫn được giữ nguyên sau khi đăng nhập hoặc đăng ký tài khoản mới.
+      <p class="text-[11px] uppercase tracking-[0.14em] text-[#6F6A40]">Yêu cầu tài khoản người mua</p>
+      <h2 class="text-2xl font-serif text-[#3A391E]">Đăng nhập để khóa mẫu 10 phút và thanh toán</h2>
+      <p class="text-xs text-[#6F6A40] max-w-md mx-auto leading-relaxed">
+        Giỏ hàng của bạn hiện có <strong class="text-[#3A391E]">${totalQty} sản phẩm</strong> và vẫn được giữ nguyên sau khi đăng nhập hoặc đăng ký tài khoản mới.
       </p>
       <div class="flex flex-wrap justify-center gap-3 pt-1">
-        <a href="login.html?next=${encodeURIComponent(getCurrentPageRelativeUrl())}" class="px-6 py-2.5 text-xs uppercase tracking-wider bg-[#000000] text-white rounded-full">Đăng nhập</a>
-        <a href="login.html?tab=register&next=${encodeURIComponent(getCurrentPageRelativeUrl())}" class="px-6 py-2.5 text-xs uppercase tracking-wider border border-[#000000] rounded-full">Đăng ký tài khoản</a>
+        <a href="login.html?next=${encodeURIComponent(getCurrentPageRelativeUrl())}" class="px-6 py-2.5 text-xs uppercase tracking-wider bg-[#EFA0A3] text-[#3B2022] rounded-full">Đăng nhập</a>
+        <a href="login.html?tab=register&next=${encodeURIComponent(getCurrentPageRelativeUrl())}" class="px-6 py-2.5 text-xs uppercase tracking-wider border border-[#B7B15A] rounded-full">Đăng ký tài khoản</a>
       </div>
     `;
     return;
@@ -106,14 +106,14 @@ function recalculateCheckout() {
     activeWrap.classList.add('hidden');
     authView.classList.remove('hidden');
     authView.innerHTML = `
-      <p class="text-[11px] uppercase tracking-[0.14em] text-[#6B6B6B]">Chuyển vai trò</p>
-      <h2 class="text-2xl font-serif text-[#000000]">Vui lòng dùng tài khoản Người mua để đặt hàng</h2>
-      <p class="text-xs text-[#6B6B6B] max-w-md mx-auto leading-relaxed">
+      <p class="text-[11px] uppercase tracking-[0.14em] text-[#6F6A40]">Chuyển vai trò</p>
+      <h2 class="text-2xl font-serif text-[#3A391E]">Vui lòng dùng tài khoản Người mua để đặt hàng</h2>
+      <p class="text-xs text-[#6F6A40] max-w-md mx-auto leading-relaxed">
         Bạn đang đăng nhập bằng tài khoản <strong>${escapeHtml(getRoleLabel(user))}</strong> (${escapeHtml(user.email)}). Giỏ hàng ${totalQty} sản phẩm vẫn được giữ nguyên khi bạn đổi tài khoản.
       </p>
       <div class="flex flex-wrap justify-center gap-3 pt-1">
-        <button type="button" onclick="logoutUser('login.html?next=${encodeURIComponent(getCurrentPageRelativeUrl())}')" class="px-6 py-2.5 text-xs bg-[#000000] text-white rounded-full">Đổi sang tài khoản Người mua</button>
-        <a href="${getDefaultHomeForUser(user)}" class="px-6 py-2.5 text-xs uppercase tracking-wider border border-[#E4E4E4] rounded-full">Về trang quản lý</a>
+        <button type="button" onclick="logoutUser('login.html?next=${encodeURIComponent(getCurrentPageRelativeUrl())}')" class="px-6 py-2.5 text-xs bg-[#EFA0A3] text-[#3B2022] rounded-full">Đổi sang tài khoản Người mua</button>
+        <a href="${getDefaultHomeForUser(user)}" class="px-6 py-2.5 text-xs uppercase tracking-wider border border-[#E9E1D2] rounded-full">Về trang quản lý</a>
       </div>
     `;
     return;
@@ -166,13 +166,13 @@ function recalculateCheckout() {
   const remaining = grandTotal - payNow;
 
   document.getElementById('ckItemsList').innerHTML = state.cart.map(item => `
-    <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#F5F5F5] last:border-b-0">
+    <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#F3ECE0] last:border-b-0">
       <div class="min-w-0">
-        <div class="font-semibold text-[#000000]">${escapeHtml(item.name)}</div>
-        <div class="text-[10px] font-mono text-[#6B6B6B] tabular-nums">SKU: ${item.sku} • SL: ${item.qty}</div>
-        ${item.customSummary ? `<div class="text-[10px] text-[#6B6B6B] mt-0.5">${escapeHtml(item.customSummary)}</div>` : ''}
+        <div class="font-semibold text-[#3A391E]">${escapeHtml(item.name)}</div>
+        <div class="text-[10px] font-mono text-[#6F6A40] tabular-nums">SKU: ${item.sku} • SL: ${item.qty}</div>
+        ${item.customSummary ? `<div class="text-[10px] text-[#6F6A40] mt-0.5">${escapeHtml(item.customSummary)}</div>` : ''}
       </div>
-      <span class="font-semibold text-[#000000] shrink-0 tabular-nums">${formatVND(item.price * item.qty)}</span>
+      <span class="font-semibold text-[#3A391E] shrink-0 tabular-nums">${formatVND(item.price * item.qty)}</span>
     </div>
   `).join('');
 
@@ -182,8 +182,8 @@ function recalculateCheckout() {
     ckCross.classList.remove('hidden');
     document.getElementById('ckCrossSellList').innerHTML = recs.map(r => `
       <div class="flex items-center justify-between gap-2 text-[11px]">
-        <span class="truncate text-[#000000]">${escapeHtml(r.name)} (<strong>${formatVND(r.price)}</strong>)</span>
-        <button type="button" onclick="addCrossSellToCart('${r.id}')" class="shrink-0 px-2.5 py-0.5 font-semibold bg-white hover:bg-[#000000] hover:text-white border border-[#E4E4E4] rounded-full transition-colors">+ Thêm</button>
+        <span class="truncate text-[#3A391E]">${escapeHtml(r.name)} (<strong>${formatVND(r.price)}</strong>)</span>
+        <button type="button" onclick="addCrossSellToCart('${r.id}')" class="shrink-0 px-2.5 py-0.5 font-semibold bg-white hover:bg-[#EFA0A3] hover:text-[#3B2022] hover:border-[#EFA0A3] border border-[#E9E1D2] rounded-full transition-colors">+ Thêm</button>
       </div>
     `).join('');
   } else {

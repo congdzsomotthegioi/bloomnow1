@@ -11,29 +11,29 @@
   <script src="assets/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="assets/css/theme.css" />
 </head>
-<body class="bg-[#FFFFFF] text-[#000000]">
+<body class="bg-[#FFFAF4] text-[#3A391E]">
   <div id="app-header"></div>
 
 
   <main class="max-w-7xl mx-auto px-3.5 sm:px-6 space-y-6 page-shell">
     <div class="space-y-2 max-w-2xl">
-      <p class="text-[11px] uppercase tracking-[0.14em] text-[#6B6B6B]">Minh bạch 100% đơn giá cấu thành</p>
-      <h1 class="text-3xl sm:text-4xl font-serif text-[#000000]">Xưởng Tự Thiết Kế Hoa &amp; Bánh</h1>
-      <p class="text-xs sm:text-sm text-[#555555]">Tự chọn từng bông hoa hoặc từng lớp kem, bánh. Hóa đơn cập nhật trực tiếp theo thời gian thực và hỗ trợ đặt cọc 50%.</p>
+      <p class="text-[11px] uppercase tracking-[0.14em] text-[#6F6A40]">Minh bạch 100% đơn giá cấu thành</p>
+      <h1 class="text-3xl sm:text-4xl font-serif text-[#3A391E]">Xưởng Tự Thiết Kế Hoa &amp; Bánh</h1>
+      <p class="text-xs sm:text-sm text-[#595634]">Tự chọn từng bông hoa hoặc từng lớp kem, bánh. Hóa đơn cập nhật trực tiếp theo thời gian thực và hỗ trợ đặt cọc 50%.</p>
     </div>
 
-    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E4E4]">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#E9E1D2]">
       <div class="flex gap-6">
-        <button id="custTabFlower" type="button" onclick="switchCustomizerMode('flower')" class="px-2 pb-3 text-xs font-semibold border-b-2 border-[#000000] text-[#000000]">
+        <button id="custTabFlower" type="button" onclick="switchCustomizerMode('flower')" class="px-2 pb-3 text-xs font-semibold border-b-2 border-[#B7B15A] text-[#3A391E]">
           Tự bó hoa (Chọn từng bông)
         </button>
-        <button id="custTabCake" type="button" onclick="switchCustomizerMode('cake')" class="px-2 pb-3 text-xs font-semibold border-b-2 border-transparent text-[#6B6B6B] hover:text-[#000000]">
+        <button id="custTabCake" type="button" onclick="switchCustomizerMode('cake')" class="px-2 pb-3 text-xs font-semibold border-b-2 border-transparent text-[#6F6A40] hover:text-[#3A391E]">
           Tự dựng bánh kem (Chọn từng lớp)
         </button>
       </div>
       <div class="pb-2.5 flex items-center gap-2 text-xs">
-        <label for="custShopSelect" class="text-[#6B6B6B]">Tiệm thực hiện:</label>
-        <select id="custShopSelect" onchange="renderCustomizerBody()" class="px-3.5 py-1.5 bg-white border border-[#E4E4E4] rounded-full text-xs font-semibold"></select>
+        <label for="custShopSelect" class="text-[#6F6A40]">Tiệm thực hiện:</label>
+        <select id="custShopSelect" onchange="renderCustomizerBody()" class="px-3.5 py-1.5 bg-white border border-[#E9E1D2] rounded-full text-xs font-semibold"></select>
       </div>
     </div>
 

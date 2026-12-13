@@ -31,9 +31,9 @@ function syncCustomizerShopDropdown() {
 function updateCustomizerTabsUI() {
   const isF = custState.mode === 'flower';
   document.getElementById('custTabFlower').className =
-    `px-2 pb-3 text-xs font-semibold border-b-2 transition-colors ${isF ? 'border-[#000000] text-[#000000]' : 'border-transparent text-[#6B6B6B] hover:text-[#000000]'}`;
+    `px-2 pb-3 text-xs font-semibold border-b-2 transition-colors ${isF ? 'border-[#B7B15A] text-[#3A391E]' : 'border-transparent text-[#6F6A40] hover:text-[#3A391E]'}`;
   document.getElementById('custTabCake').className =
-    `px-2 pb-3 text-xs font-semibold border-b-2 transition-colors ${!isF ? 'border-[#000000] text-[#000000]' : 'border-transparent text-[#6B6B6B] hover:text-[#000000]'}`;
+    `px-2 pb-3 text-xs font-semibold border-b-2 transition-colors ${!isF ? 'border-[#B7B15A] text-[#3A391E]' : 'border-transparent text-[#6F6A40] hover:text-[#3A391E]'}`;
 }
 
 function adjCustQty(group, id, delta) {
@@ -106,24 +106,24 @@ function renderCustomizerBody() {
   const receipt = getCustomizerReceipt();
   const leftHtml = custState.mode === 'flower' ? `
     <div class="space-y-5">
-      <div class="bg-white border border-[#E4E4E4] rounded-2xl p-5 space-y-4">
+      <div class="bg-white border border-[#E9E1D2] rounded-2xl p-5 space-y-4">
         <div class="flex items-center justify-between gap-2">
-          <h2 class="text-lg font-serif text-[#000000]">1. Chọn từng bông hoa và lá phụ</h2>
-          <button type="button" onclick="custState.flowerQty={}; renderCustomizerBody();" class="text-xs text-[#6B6B6B] hover:text-[#000000] underline underline-offset-4">Chọn lại</button>
+          <h2 class="text-lg font-serif text-[#3A391E]">1. Chọn từng bông hoa và lá phụ</h2>
+          <button type="button" onclick="custState.flowerQty={}; renderCustomizerBody();" class="text-xs text-[#6F6A40] hover:text-[#3A391E] underline underline-offset-4">Chọn lại</button>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           ${FLOWER_PARTS.stems.map(st => {
             const q = custState.flowerQty[st.id] || 0;
             return `
-              <div class="flex items-center justify-between gap-2 p-3 rounded-xl border transition-colors ${q > 0 ? 'border-[#000000] bg-[#FAFAFA]' : 'border-[#E4E4E4] bg-white'}">
+              <div class="flex items-center justify-between gap-2 p-3 rounded-xl border transition-colors ${q > 0 ? 'border-[#B7B15A] bg-[#FFF6F2]' : 'border-[#E9E1D2] bg-white'}">
                 <div class="min-w-0">
-                  <div class="text-xs font-semibold text-[#000000] truncate">${st.name}</div>
-                  <div class="text-[11px] text-[#6B6B6B] tabular-nums mt-0.5"><strong class="text-[#000000]">${formatVND(st.price)}</strong> / ${st.unit} • ${st.tag}</div>
+                  <div class="text-xs font-semibold text-[#3A391E] truncate">${st.name}</div>
+                  <div class="text-[11px] text-[#6F6A40] tabular-nums mt-0.5"><strong class="text-[#3A391E]">${formatVND(st.price)}</strong> / ${st.unit} • ${st.tag}</div>
                 </div>
-                <div class="inline-flex items-center bg-white border border-[#E4E4E4] rounded-full p-0.5 shrink-0">
-                  <button type="button" onclick="adjCustQty('flower','${st.id}',-1)" class="qty-btn w-6 h-6 rounded-full text-xs font-bold text-[#6B6B6B] hover:text-[#000000]">-</button>
+                <div class="inline-flex items-center bg-white border border-[#E9E1D2] rounded-full p-0.5 shrink-0">
+                  <button type="button" onclick="adjCustQty('flower','${st.id}',-1)" class="qty-btn w-6 h-6 rounded-full text-xs font-bold text-[#6F6A40] hover:text-[#3A391E]">-</button>
                   <span class="px-2 text-xs font-semibold tabular-nums">${q}</span>
-                  <button type="button" onclick="adjCustQty('flower','${st.id}',1)" class="qty-btn w-6 h-6 rounded-full text-xs font-bold text-white bg-[#000000] hover:bg-[#333333]">+</button>
+                  <button type="button" onclick="adjCustQty('flower','${st.id}',1)" class="qty-btn w-6 h-6 rounded-full text-xs font-bold text-[#3B2022] bg-[#EFA0A3] hover:bg-[#E38B8F]">+</button>
                 </div>
               </div>
             `;
@@ -131,13 +131,13 @@ function renderCustomizerBody() {
         </div>
       </div>
 
-      <div class="bg-white border border-[#E4E4E4] rounded-2xl p-5 space-y-3.5">
-        <h2 class="text-lg font-serif text-[#000000]">2. Chọn kiểu giấy gói hoặc bình cắm</h2>
+      <div class="bg-white border border-[#E9E1D2] rounded-2xl p-5 space-y-3.5">
+        <h2 class="text-lg font-serif text-[#3A391E]">2. Chọn kiểu giấy gói hoặc bình cắm</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           ${FLOWER_PARTS.wraps.map(w => `
-            <label class="cursor-pointer flex items-center justify-between gap-2 p-3.5 rounded-xl border text-xs transition-colors ${custState.flowerWrap === w.id ? 'border-[#000000] bg-[#F5F5F5] font-semibold' : 'border-[#E4E4E4] bg-white'}">
+            <label class="cursor-pointer flex items-center justify-between gap-2 p-3.5 rounded-xl border text-xs transition-colors ${custState.flowerWrap === w.id ? 'border-[#B7B15A] bg-[#FFE8E7] font-semibold' : 'border-[#E9E1D2] bg-white'}">
               <div class="flex items-center gap-2 min-w-0">
-                <input type="radio" name="custWrap" ${custState.flowerWrap === w.id ? 'checked' : ''} onchange="custState.flowerWrap='${w.id}'; renderCustomizerBody();" class="accent-[#000000]" />
+                <input type="radio" name="custWrap" ${custState.flowerWrap === w.id ? 'checked' : ''} onchange="custState.flowerWrap='${w.id}'; renderCustomizerBody();" class="accent-[#B7B15A]" />
                 <span>${w.name}</span>
               </div>
               <span class="font-semibold tabular-nums shrink-0">${formatVND(w.price)}</span>
@@ -148,19 +148,19 @@ function renderCustomizerBody() {
     </div>
   ` : `
     <div class="space-y-5">
-      <div class="bg-white border border-[#E4E4E4] rounded-2xl p-5 space-y-4">
-        <h2 class="text-lg font-serif text-[#000000]">1. Chọn kích thước và vị cốt bánh</h2>
+      <div class="bg-white border border-[#E9E1D2] rounded-2xl p-5 space-y-4">
+        <h2 class="text-lg font-serif text-[#3A391E]">1. Chọn kích thước và vị cốt bánh</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           ${CAKE_PARTS.sizes.map(sz => `
-            <button type="button" onclick="custState.cakeSize='${sz.id}'; renderCustomizerBody();" class="p-3.5 rounded-xl border text-left text-xs transition-colors ${custState.cakeSize === sz.id ? 'border-[#000000] bg-[#F5F5F5]' : 'border-[#E4E4E4] bg-white'}">
-              <div class="font-semibold text-[#000000]">${sz.name}</div>
+            <button type="button" onclick="custState.cakeSize='${sz.id}'; renderCustomizerBody();" class="p-3.5 rounded-xl border text-left text-xs transition-colors ${custState.cakeSize === sz.id ? 'border-[#B7B15A] bg-[#FFE8E7]' : 'border-[#E9E1D2] bg-white'}">
+              <div class="font-semibold text-[#3A391E]">${sz.name}</div>
               <div class="text-sm font-serif tabular-nums mt-1">${formatVND(sz.price)}</div>
             </button>
           `).join('')}
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           ${CAKE_PARTS.sponges.map(sp => `
-            <button type="button" onclick="custState.cakeSponge='${sp.id}'; renderCustomizerBody();" class="p-3 rounded-xl border text-left text-xs flex items-center justify-between transition-colors ${custState.cakeSponge === sp.id ? 'border-[#000000] bg-[#F5F5F5] font-semibold' : 'border-[#E4E4E4] bg-white'}">
+            <button type="button" onclick="custState.cakeSponge='${sp.id}'; renderCustomizerBody();" class="p-3 rounded-xl border text-left text-xs flex items-center justify-between transition-colors ${custState.cakeSponge === sp.id ? 'border-[#B7B15A] bg-[#FFE8E7] font-semibold' : 'border-[#E9E1D2] bg-white'}">
               <span>${sp.name}</span>
               <span class="tabular-nums">${sp.price === 0 ? 'Bao gồm' : '+' + formatVND(sp.price)}</span>
             </button>
@@ -168,21 +168,21 @@ function renderCustomizerBody() {
         </div>
       </div>
 
-      <div class="bg-white border border-[#E4E4E4] rounded-2xl p-5 space-y-3.5">
-        <h2 class="text-lg font-serif text-[#000000]">2. Chọn từng lớp kem và nhân mứt</h2>
+      <div class="bg-white border border-[#E9E1D2] rounded-2xl p-5 space-y-3.5">
+        <h2 class="text-lg font-serif text-[#3A391E]">2. Chọn từng lớp kem và nhân mứt</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           ${CAKE_PARTS.layers.map(ly => {
             const q = custState.cakeLayers[ly.id] || 0;
             return `
-              <div class="flex items-center justify-between gap-2 p-3 rounded-xl border ${q > 0 ? 'border-[#000000] bg-[#FAFAFA]' : 'border-[#E4E4E4] bg-white'}">
+              <div class="flex items-center justify-between gap-2 p-3 rounded-xl border ${q > 0 ? 'border-[#B7B15A] bg-[#FFF6F2]' : 'border-[#E9E1D2] bg-white'}">
                 <div class="min-w-0">
-                  <div class="text-xs font-semibold text-[#000000]">${ly.name}</div>
-                  <div class="text-[11px] text-[#6B6B6B] tabular-nums mt-0.5"><strong class="text-[#000000]">${formatVND(ly.price)}</strong> / ${ly.unit}</div>
+                  <div class="text-xs font-semibold text-[#3A391E]">${ly.name}</div>
+                  <div class="text-[11px] text-[#6F6A40] tabular-nums mt-0.5"><strong class="text-[#3A391E]">${formatVND(ly.price)}</strong> / ${ly.unit}</div>
                 </div>
-                <div class="inline-flex items-center bg-white border border-[#E4E4E4] rounded-full p-0.5 shrink-0">
-                  <button type="button" onclick="adjCustQty('layer','${ly.id}',-1)" class="qty-btn w-6 h-6 rounded-full text-xs font-bold text-[#6B6B6B]">-</button>
+                <div class="inline-flex items-center bg-white border border-[#E9E1D2] rounded-full p-0.5 shrink-0">
+                  <button type="button" onclick="adjCustQty('layer','${ly.id}',-1)" class="qty-btn w-6 h-6 rounded-full text-xs font-bold text-[#6F6A40]">-</button>
                   <span class="px-2 text-xs font-semibold tabular-nums">${q}</span>
-                  <button type="button" onclick="adjCustQty('layer','${ly.id}',1)" class="qty-btn w-6 h-6 rounded-full text-xs font-bold text-white bg-[#000000]">+</button>
+                  <button type="button" onclick="adjCustQty('layer','${ly.id}',1)" class="qty-btn w-6 h-6 rounded-full text-xs font-bold text-[#3B2022] bg-[#EFA0A3]">+</button>
                 </div>
               </div>
             `;
@@ -190,21 +190,21 @@ function renderCustomizerBody() {
         </div>
       </div>
 
-      <div class="bg-white border border-[#E4E4E4] rounded-2xl p-5 space-y-3.5">
-        <h2 class="text-lg font-serif text-[#000000]">3. Chọn topping trang trí</h2>
+      <div class="bg-white border border-[#E9E1D2] rounded-2xl p-5 space-y-3.5">
+        <h2 class="text-lg font-serif text-[#3A391E]">3. Chọn topping trang trí</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           ${CAKE_PARTS.toppings.map(tp => {
             const q = custState.cakeToppings[tp.id] || 0;
             return `
-              <div class="flex items-center justify-between gap-2 p-3 rounded-xl border ${q > 0 ? 'border-[#000000] bg-[#FAFAFA]' : 'border-[#E4E4E4] bg-white'}">
+              <div class="flex items-center justify-between gap-2 p-3 rounded-xl border ${q > 0 ? 'border-[#B7B15A] bg-[#FFF6F2]' : 'border-[#E9E1D2] bg-white'}">
                 <div class="min-w-0">
-                  <div class="text-xs font-semibold text-[#000000]">${tp.name}</div>
-                  <div class="text-[11px] text-[#6B6B6B] tabular-nums mt-0.5"><strong class="text-[#000000]">${formatVND(tp.price)}</strong> / ${tp.unit}</div>
+                  <div class="text-xs font-semibold text-[#3A391E]">${tp.name}</div>
+                  <div class="text-[11px] text-[#6F6A40] tabular-nums mt-0.5"><strong class="text-[#3A391E]">${formatVND(tp.price)}</strong> / ${tp.unit}</div>
                 </div>
-                <div class="inline-flex items-center bg-white border border-[#E4E4E4] rounded-full p-0.5 shrink-0">
-                  <button type="button" onclick="adjCustQty('topping','${tp.id}',-1)" class="qty-btn w-6 h-6 rounded-full text-xs font-bold text-[#6B6B6B]">-</button>
+                <div class="inline-flex items-center bg-white border border-[#E9E1D2] rounded-full p-0.5 shrink-0">
+                  <button type="button" onclick="adjCustQty('topping','${tp.id}',-1)" class="qty-btn w-6 h-6 rounded-full text-xs font-bold text-[#6F6A40]">-</button>
                   <span class="px-2 text-xs font-semibold tabular-nums">${q}</span>
-                  <button type="button" onclick="adjCustQty('topping','${tp.id}',1)" class="qty-btn w-6 h-6 rounded-full text-xs font-bold text-white bg-[#000000]">+</button>
+                  <button type="button" onclick="adjCustQty('topping','${tp.id}',1)" class="qty-btn w-6 h-6 rounded-full text-xs font-bold text-[#3B2022] bg-[#EFA0A3]">+</button>
                 </div>
               </div>
             `;
@@ -218,50 +218,50 @@ function renderCustomizerBody() {
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
       <div class="lg:col-span-7">${leftHtml}</div>
       <div class="lg:col-span-5">
-        <div class="bg-white border border-[#E4E4E4] rounded-2xl p-5 sm:p-6 space-y-4 sticky top-24 text-xs">
+        <div class="bg-white border border-[#E9E1D2] rounded-2xl p-5 sm:p-6 space-y-4 sticky top-24 text-xs">
           <div class="flex items-center justify-between">
-            <h3 class="text-xl font-serif text-[#000000]">Hóa đơn cấu thành</h3>
-            <span class="px-2.5 py-0.5 rounded-full bg-[#EFEFEF] text-[#000000] font-semibold text-[10px]">Không phí ẩn</span>
+            <h3 class="text-xl font-serif text-[#3A391E]">Hóa đơn cấu thành</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#EBEBBF] text-[#3A391E] font-semibold text-[10px]">Không phí ẩn</span>
           </div>
 
-          <div class="divide-y divide-[#F5F5F5] max-h-72 overflow-y-auto pr-1">
+          <div class="divide-y divide-[#F3ECE0] max-h-72 overflow-y-auto pr-1">
             ${receipt.lines.length ? receipt.lines.map(l => `
               <div class="py-2 flex items-start justify-between gap-2">
                 <div class="min-w-0">
-                  <div class="font-medium text-[#000000]">${l.name}</div>
-                  <div class="text-[10px] text-[#6B6B6B] tabular-nums">${l.qty} ${l.unit} × ${formatVND(l.unitPrice)}</div>
+                  <div class="font-medium text-[#3A391E]">${l.name}</div>
+                  <div class="text-[10px] text-[#6F6A40] tabular-nums">${l.qty} ${l.unit} × ${formatVND(l.unitPrice)}</div>
                 </div>
-                <span class="font-semibold text-[#000000] tabular-nums shrink-0">${formatVND(l.sub)}</span>
+                <span class="font-semibold text-[#3A391E] tabular-nums shrink-0">${formatVND(l.sub)}</span>
               </div>
-            `).join('') : '<p class="py-6 text-center text-[#6B6B6B]">Hãy chọn ít nhất 1 thành phần bên trái.</p>'}
+            `).join('') : '<p class="py-6 text-center text-[#6F6A40]">Hãy chọn ít nhất 1 thành phần bên trái.</p>'}
           </div>
 
           <div>
-            <label class="block text-[11px] font-medium text-[#6B6B6B] mb-1">Ghi chú phối màu / cách trang trí</label>
-            <input id="custNoteInput" type="text" value="${escapeHtml(custState.note)}" oninput="custState.note=this.value" placeholder="VD: Bó tròn gọn, tông pastel nhẹ nhàng..." class="w-full px-3.5 py-2.5 border border-[#E4E4E4] rounded-xl text-xs focus:outline-none focus:border-[#000000]" />
+            <label class="block text-[11px] font-medium text-[#6F6A40] mb-1">Ghi chú phối màu / cách trang trí</label>
+            <input id="custNoteInput" type="text" value="${escapeHtml(custState.note)}" oninput="custState.note=this.value" placeholder="VD: Bó tròn gọn, tông pastel nhẹ nhàng..." class="w-full px-3.5 py-2.5 border border-[#E9E1D2] rounded-xl text-xs focus:outline-none focus:border-[#B7B15A]" />
           </div>
 
-          <div class="pt-3 border-t border-[#E4E4E4] space-y-1.5">
-            <div class="flex justify-between text-[#6B6B6B]">
+          <div class="pt-3 border-t border-[#E9E1D2] space-y-1.5">
+            <div class="flex justify-between text-[#6F6A40]">
               <span>Nguyên liệu tươi đã chọn</span>
-              <span class="font-semibold text-[#000000] tabular-nums">${formatVND(receipt.rawSum)}</span>
+              <span class="font-semibold text-[#3A391E] tabular-nums">${formatVND(receipt.rawSum)}</span>
             </div>
-            <div class="flex justify-between text-[#6B6B6B]">
+            <div class="flex justify-between text-[#6F6A40]">
               <span>Bao bì / Bình &amp; Công nghệ nhân</span>
-              <span class="font-semibold text-[#000000] tabular-nums">${formatVND(receipt.packFee + receipt.craftFee)}</span>
+              <span class="font-semibold text-[#3A391E] tabular-nums">${formatVND(receipt.packFee + receipt.craftFee)}</span>
             </div>
-            <div class="flex justify-between items-baseline text-sm font-semibold text-[#000000] pt-2.5 border-t border-[#F5F5F5]">
+            <div class="flex justify-between items-baseline text-sm font-semibold text-[#3A391E] pt-2.5 border-t border-[#F3ECE0]">
               <span>Tổng giá tự thiết kế</span>
               <span class="text-2xl font-serif tabular-nums">${formatVND(receipt.total)}</span>
             </div>
-            <div class="text-[11px] text-[#6B6B6B]">Hỗ trợ đặt cọc 50% khi chuyển sang trang thanh toán.</div>
+            <div class="text-[11px] text-[#6F6A40]">Hỗ trợ đặt cọc 50% khi chuyển sang trang thanh toán.</div>
           </div>
 
           <div class="grid grid-cols-2 gap-2.5 pt-1">
-            <button type="button" onclick="addCustomizedToCart(false)" class="py-3 px-3 text-xs uppercase tracking-wider font-medium text-[#000000] bg-white hover:bg-[#F5F5F5] border border-[#000000] rounded-full transition-colors">
+            <button type="button" onclick="addCustomizedToCart(false)" class="py-3 px-3 text-xs uppercase tracking-wider font-medium text-[#3A391E] bg-white hover:bg-[#FFE8E7] border border-[#B7B15A] rounded-full transition-colors">
               + Thêm vào giỏ
             </button>
-            <button type="button" onclick="addCustomizedToCart(true)" class="py-3 px-3 text-xs uppercase tracking-wider font-medium text-white bg-[#000000] hover:bg-[#333333] rounded-full transition-colors">
+            <button type="button" onclick="addCustomizedToCart(true)" class="py-3 px-3 text-xs uppercase tracking-wider font-semibold text-[#3B2022] bg-[#EFA0A3] hover:bg-[#E38B8F] rounded-full transition-colors">
               Thanh toán
             </button>
           </div>

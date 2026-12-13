@@ -55,11 +55,11 @@ function renderHomeQuickShops() {
   const row = document.getElementById('quickShopsRow');
   if (row) {
     row.innerHTML = sorted.map(s => `
-      <a href="store.html?id=${encodeURIComponent(s.id)}" class="shrink-0 flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white hover:bg-[#F5F5F5] border border-[#E4E4E4] transition-colors text-left">
-        <img src="${s.avatar}" alt="${escapeHtml(s.name)}" onerror="fallbackImg(this, 'S')" class="w-8 h-8 rounded-full object-cover border border-[#E4E4E4] shrink-0" />
+      <a href="store.html?id=${encodeURIComponent(s.id)}" class="shrink-0 flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white hover:bg-[#FFE8E7] border border-[#E9E1D2] transition-colors text-left">
+        <img src="${s.avatar}" alt="${escapeHtml(s.name)}" onerror="fallbackImg(this, 'S')" class="w-8 h-8 rounded-full object-cover border border-[#E9E1D2] shrink-0" />
         <div class="leading-tight">
-          <div class="text-xs font-semibold text-[#000000] whitespace-nowrap">${s.name}</div>
-          <div class="text-[10px] text-[#6B6B6B] tabular-nums">${getShopAvgRating(s)} ★ • <strong class="text-[#000000]">${getShopKm(s.id)} km</strong></div>
+          <div class="text-xs font-semibold text-[#3A391E] whitespace-nowrap">${s.name}</div>
+          <div class="text-[10px] text-[#6F6A40] tabular-nums">${getShopAvgRating(s)} ★ • <strong class="text-[#3A391E]">${getShopKm(s.id)} km</strong></div>
         </div>
       </a>
     `).join('');
@@ -71,18 +71,18 @@ function renderHomeQuickShops() {
       const km = getShopKm(s.id);
       const count = PRODUCTS.filter(p => isProductPublic(p) && p.shopId === s.id && p.stock > 0).length;
       return `
-        <a href="store.html?id=${encodeURIComponent(s.id)}" class="group bg-white border border-[#ECECEC] hover:border-[#000000] rounded-2xl p-5 flex flex-col gap-3.5 transition-colors">
+        <a href="store.html?id=${encodeURIComponent(s.id)}" class="group bg-white border border-[#EDE4D6] hover:border-[#B7B15A] rounded-2xl p-5 flex flex-col gap-3.5 transition-colors">
           <div class="flex items-center gap-3.5">
-            <img src="${s.avatar}" alt="${escapeHtml(s.name)}" onerror="fallbackImg(this, 'S')" class="w-14 h-14 rounded-2xl object-cover border border-[#E4E4E4] shrink-0" />
+            <img src="${s.avatar}" alt="${escapeHtml(s.name)}" onerror="fallbackImg(this, 'S')" class="w-14 h-14 rounded-2xl object-cover border border-[#E9E1D2] shrink-0" />
             <div class="min-w-0">
-              <h3 class="text-lg text-[#000000] truncate group-hover:underline underline-offset-2">${s.name}</h3>
-              <div class="text-xs text-[#6B6B6B] tabular-nums mt-0.5">${getShopAvgRating(s)} ★ (${s.reviews.length}) • <strong class="text-[#000000]">${km} km</strong></div>
+              <h3 class="text-lg text-[#3A391E] truncate group-hover:underline underline-offset-2">${s.name}</h3>
+              <div class="text-xs text-[#6F6A40] tabular-nums mt-0.5">${getShopAvgRating(s)} ★ (${s.reviews.length}) • <strong class="text-[#3A391E]">${km} km</strong></div>
             </div>
           </div>
-          <p class="text-xs text-[#555555] leading-relaxed line-clamp-2">${s.desc}</p>
-          <div class="mt-auto pt-3 border-t border-[#F5F5F5] flex items-center justify-between text-[11px] text-[#6B6B6B]">
+          <p class="text-xs text-[#595634] leading-relaxed line-clamp-2">${s.desc}</p>
+          <div class="mt-auto pt-3 border-t border-[#F3ECE0] flex items-center justify-between text-[11px] text-[#6F6A40]">
             <span>${count} mẻ đang mở bán</span>
-            <span class="text-[#000000] font-medium">ETA ${getEtaRange(km)} →</span>
+            <span class="text-[#3A391E] font-medium">ETA ${getEtaRange(km)} →</span>
           </div>
         </a>
       `;
@@ -94,13 +94,13 @@ function renderHomeOccasions() {
   const el = document.getElementById('homeOccasionsGrid');
   if (!el) return;
   el.innerHTML = OCCASION_CARDS.map(card => `
-    <a href="explore.html?cat=${encodeURIComponent(card.id)}" class="group relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#111111] block">
+    <a href="explore.html?cat=${encodeURIComponent(card.id)}" class="group relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#4B4332] block">
       <img src="${card.image}" alt="${escapeHtml(card.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
-      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
-      <div class="absolute inset-x-0 bottom-0 p-5 text-white space-y-1">
-        <div class="text-[10px] uppercase tracking-[0.16em] text-white/75">${card.eyebrow}</div>
-        <h3 class="text-2xl text-white leading-tight">${card.title}</h3>
-        <p class="text-xs text-white/80 pt-0.5">${card.subtitle}</p>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#3A3224]/78 via-[#3A3224]/14 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 p-5 text-[#FFFAF4] space-y-1">
+        <div class="text-[10px] uppercase tracking-[0.16em] text-[#EBEBBF]">${card.eyebrow}</div>
+        <h3 class="text-2xl text-[#FFFAF4] leading-tight">${card.title}</h3>
+        <p class="text-xs text-[#FFFAF4]/85 pt-0.5">${card.subtitle}</p>
       </div>
     </a>
   `).join('');

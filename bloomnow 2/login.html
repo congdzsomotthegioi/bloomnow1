@@ -11,23 +11,23 @@
   <script src="assets/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="assets/css/theme.css" />
 </head>
-<body class="bg-[#FFFFFF] text-[#000000]">
+<body class="bg-[#FFFAF4] text-[#3A391E]">
   <div id="app-header"></div>
 
 
   <main class="max-w-5xl mx-auto px-3.5 sm:px-6 page-shell">
-    <div id="alreadySignedInBox" class="hidden mb-6 border border-[#E4E4E4] bg-[#FAFAFA] rounded-2xl px-5 py-3.5 text-xs"></div>
+    <div id="alreadySignedInBox" class="hidden mb-6 border border-[#E9E1D2] bg-[#FFF6F2] rounded-2xl px-5 py-3.5 text-xs"></div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <!-- Left: Auth Card -->
-      <div class="lg:col-span-7 border border-[#E4E4E4] rounded-2xl p-6 sm:p-8 bg-white space-y-6">
+      <div class="lg:col-span-7 border border-[#E9E1D2] rounded-2xl p-6 sm:p-8 bg-white space-y-6">
         <div class="space-y-1.5">
-          <p class="text-[11px] uppercase tracking-[0.16em] text-[#6B6B6B]">Cổng truy cập thống nhất</p>
-          <h1 class="text-3xl font-serif text-[#000000]">Chào mừng đến với BloomNow</h1>
-          <p class="text-xs text-[#6B6B6B]">Hệ thống tự động điều hướng về đúng không gian làm việc theo vai trò tài khoản.</p>
+          <p class="text-[11px] uppercase tracking-[0.16em] text-[#6F6A40]">Cổng truy cập thống nhất</p>
+          <h1 class="text-3xl font-serif text-[#3A391E]">Chào mừng đến với BloomNow</h1>
+          <p class="text-xs text-[#6F6A40]">Hệ thống tự động điều hướng về đúng không gian làm việc theo vai trò tài khoản.</p>
         </div>
 
-        <div class="flex gap-5 border-b border-[#E4E4E4] overflow-x-auto no-scrollbar">
+        <div class="flex gap-5 border-b border-[#E9E1D2] overflow-x-auto no-scrollbar">
           <button id="authTab-login" type="button" onclick="switchAuthTab('login')" class="bn-tab-btn active">Đăng nhập</button>
           <button id="authTab-register" type="button" onclick="switchAuthTab('register')" class="bn-tab-btn">Đăng ký người mua</button>
           <button id="authTab-partner" type="button" onclick="switchAuthTab('partner')" class="bn-tab-btn">Mở cửa hàng đối tác</button>
@@ -39,17 +39,17 @@
         <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4 text-xs">
           <div id="authPanel-login" class="space-y-4">
             <div>
-              <label for="loginEmail" class="block text-[11px] font-medium text-[#6B6B6B] mb-1.5">Email đăng nhập *</label>
+              <label for="loginEmail" class="block text-[11px] font-medium text-[#6F6A40] mb-1.5">Email đăng nhập *</label>
               <input id="loginEmail" type="email" required placeholder="name@example.com" class="bn-input" />
             </div>
             <div>
-              <label for="loginPassword" class="block text-[11px] font-medium text-[#6B6B6B] mb-1.5">Mật khẩu *</label>
+              <label for="loginPassword" class="block text-[11px] font-medium text-[#6F6A40] mb-1.5">Mật khẩu *</label>
               <input id="loginPassword" type="password" required placeholder="Nhập mật khẩu" class="bn-input" />
             </div>
-            <button type="submit" class="w-full py-3.5 text-xs uppercase tracking-wider font-medium text-white bg-[#000000] hover:bg-[#333333] rounded-full transition-colors">
+            <button type="submit" class="w-full py-3.5 text-xs uppercase tracking-wider font-semibold text-[#3B2022] bg-[#EFA0A3] hover:bg-[#E38B8F] rounded-full transition-colors">
               Đăng nhập
             </button>
-            <p class="text-[11px] text-[#6B6B6B] text-center">
+            <p class="text-[11px] text-[#6F6A40] text-center">
               Phiên bản demo lưu trực tiếp trên trình duyệt (localStorage), chưa kết nối máy chủ xác thực thực tế.
             </p>
           </div>
@@ -59,20 +59,20 @@
         <div id="authPanel-register" class="hidden">
           <form onsubmit="handleRegisterSubmit(event)" class="space-y-4 text-xs">
             <div>
-              <label class="block text-[11px] font-medium text-[#6B6B6B] mb-1.5">Loại tài khoản</label>
+              <label class="block text-[11px] font-medium text-[#6F6A40] mb-1.5">Loại tài khoản</label>
               <div class="grid grid-cols-2 gap-2.5">
                 <label class="cursor-pointer">
                   <input type="radio" name="regBuyerType" value="individual" checked onchange="toggleRegisterBuyerType()" class="peer sr-only" />
-                  <div class="p-3 rounded-xl border border-[#E4E4E4] peer-checked:border-[#000000] peer-checked:bg-[#F5F5F5]">
-                    <div class="font-semibold text-[#000000]">Cá nhân</div>
-                    <div class="text-[10.5px] text-[#6B6B6B] mt-0.5">Đặt bánh, hoa &amp; lệnh chờ</div>
+                  <div class="p-3 rounded-xl border border-[#E9E1D2] peer-checked:border-[#EFA0A3] peer-checked:bg-[#FFE8E7]">
+                    <div class="font-semibold text-[#3A391E]">Cá nhân</div>
+                    <div class="text-[10.5px] text-[#6F6A40] mt-0.5">Đặt bánh, hoa &amp; lệnh chờ</div>
                   </div>
                 </label>
                 <label class="cursor-pointer">
                   <input type="radio" name="regBuyerType" value="business" onchange="toggleRegisterBuyerType()" class="peer sr-only" />
-                  <div class="p-3 rounded-xl border border-[#E4E4E4] peer-checked:border-[#000000] peer-checked:bg-[#F5F5F5]">
-                    <div class="font-semibold text-[#000000]">Doanh nghiệp (B2B)</div>
-                    <div class="text-[10.5px] text-[#6B6B6B] mt-0.5">Xuất hóa đơn VAT tập trung</div>
+                  <div class="p-3 rounded-xl border border-[#E9E1D2] peer-checked:border-[#EFA0A3] peer-checked:bg-[#FFE8E7]">
+                    <div class="font-semibold text-[#3A391E]">Doanh nghiệp (B2B)</div>
+                    <div class="text-[10.5px] text-[#6F6A40] mt-0.5">Xuất hóa đơn VAT tập trung</div>
                   </div>
                 </label>
               </div>
@@ -80,43 +80,43 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-[11px] text-[#6B6B6B] mb-1">Họ và tên / Người liên hệ *</label>
+                <label class="block text-[11px] text-[#6F6A40] mb-1">Họ và tên / Người liên hệ *</label>
                 <input id="regName" type="text" required placeholder="Nguyễn Văn A" class="bn-input" />
               </div>
               <div>
-                <label class="block text-[11px] text-[#6B6B6B] mb-1">Số điện thoại *</label>
+                <label class="block text-[11px] text-[#6F6A40] mb-1">Số điện thoại *</label>
                 <input id="regPhone" type="tel" required placeholder="0909 123 456" class="bn-input" />
               </div>
             </div>
 
             <div>
-              <label class="block text-[11px] text-[#6B6B6B] mb-1">Email đăng nhập *</label>
+              <label class="block text-[11px] text-[#6F6A40] mb-1">Email đăng nhập *</label>
               <input id="regEmail" type="email" required placeholder="email@domain.com" class="bn-input" />
             </div>
 
             <div>
-              <label class="block text-[11px] text-[#6B6B6B] mb-1">Địa chỉ nhận hàng mặc định</label>
+              <label class="block text-[11px] text-[#6F6A40] mb-1">Địa chỉ nhận hàng mặc định</label>
               <input id="regAddress" type="text" placeholder="Số nhà, tên đường, phường, quận..." class="bn-input" />
             </div>
 
             <!-- Extra Business Fields -->
-            <div id="regBusinessFields" class="hidden p-4 rounded-xl bg-[#FAFAFA] border border-[#E4E4E4] space-y-3">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-[#000000]">Thông tin xuất hóa đơn VAT (Chờ Admin duyệt)</div>
+            <div id="regBusinessFields" class="hidden p-4 rounded-xl bg-[#FFF6F2] border border-[#E9E1D2] space-y-3">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-[#3A391E]">Thông tin xuất hóa đơn VAT (Chờ Admin duyệt)</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-[11px] text-[#6B6B6B] mb-1">Tên doanh nghiệp *</label>
+                  <label class="block text-[11px] text-[#6F6A40] mb-1">Tên doanh nghiệp *</label>
                   <input id="regCompName" type="text" placeholder="Công ty TNHH..." class="bn-input" />
                 </div>
                 <div>
-                  <label class="block text-[11px] text-[#6B6B6B] mb-1">Mã số thuế (MST) *</label>
+                  <label class="block text-[11px] text-[#6F6A40] mb-1">Mã số thuế (MST) *</label>
                   <input id="regTaxCode" type="text" placeholder="0318492710" class="bn-input font-mono" />
                 </div>
                 <div>
-                  <label class="block text-[11px] text-[#6B6B6B] mb-1">Email nhận hóa đơn VAT *</label>
+                  <label class="block text-[11px] text-[#6F6A40] mb-1">Email nhận hóa đơn VAT *</label>
                   <input id="regInvoiceEmail" type="email" placeholder="ketoan@congty.vn" class="bn-input" />
                 </div>
                 <div>
-                  <label class="block text-[11px] text-[#6B6B6B] mb-1">Chữ ký số CA</label>
+                  <label class="block text-[11px] text-[#6F6A40] mb-1">Chữ ký số CA</label>
                   <select id="regCertType" class="bn-input">
                     <option>USB Token (VNPT-CA / Viettel-CA)</option>
                     <option>Chữ ký số từ xa (Remote Signing)</option>
@@ -128,16 +128,16 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-[11px] text-[#6B6B6B] mb-1">Mật khẩu (tối thiểu 6 ký tự) *</label>
+                <label class="block text-[11px] text-[#6F6A40] mb-1">Mật khẩu (tối thiểu 6 ký tự) *</label>
                 <input id="regPassword" type="password" required minlength="6" class="bn-input" />
               </div>
               <div>
-                <label class="block text-[11px] text-[#6B6B6B] mb-1">Nhập lại mật khẩu *</label>
+                <label class="block text-[11px] text-[#6F6A40] mb-1">Nhập lại mật khẩu *</label>
                 <input id="regPasswordConfirm" type="password" required minlength="6" class="bn-input" />
               </div>
             </div>
 
-            <button type="submit" class="w-full py-3.5 text-xs uppercase tracking-wider font-medium text-white bg-[#000000] hover:bg-[#333333] rounded-full transition-colors">
+            <button type="submit" class="w-full py-3.5 text-xs uppercase tracking-wider font-semibold text-[#3B2022] bg-[#EFA0A3] hover:bg-[#E38B8F] rounded-full transition-colors">
               Tạo tài khoản &amp; đăng nhập
             </button>
           </form>
@@ -146,24 +146,24 @@
         <!-- TAB 3: PARTNER STORE APPLICATION -->
         <div id="authPanel-partner" class="hidden">
           <form id="partnerApplyForm" onsubmit="handlePartnerApplySubmit(event)" class="space-y-4 text-xs">
-            <p class="text-[#555555] leading-relaxed">
+            <p class="text-[#595634] leading-relaxed">
               Hồ sơ mở gian hàng sẽ được gửi đến Quản trị viên. Ngay khi được duyệt, bạn dùng chính email và mật khẩu dưới đây để truy cập Seller Portal.
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-[11px] text-[#6B6B6B] mb-1">Tên cửa hàng *</label>
+                <label class="block text-[11px] text-[#6F6A40] mb-1">Tên cửa hàng *</label>
                 <input id="paShopName" type="text" required placeholder="VD: Tiệm Hoa Nắng Mai" class="bn-input" />
               </div>
               <div>
-                <label class="block text-[11px] text-[#6B6B6B] mb-1">Tên chủ tiệm / đại diện *</label>
+                <label class="block text-[11px] text-[#6F6A40] mb-1">Tên chủ tiệm / đại diện *</label>
                 <input id="paOwnerName" type="text" required placeholder="Trần Minh Anh" class="bn-input" />
               </div>
               <div>
-                <label class="block text-[11px] text-[#6B6B6B] mb-1">Số điện thoại liên hệ *</label>
+                <label class="block text-[11px] text-[#6F6A40] mb-1">Số điện thoại liên hệ *</label>
                 <input id="paPhone" type="tel" required placeholder="0908 777 666" class="bn-input" />
               </div>
               <div>
-                <label class="block text-[11px] text-[#6B6B6B] mb-1">Quận / Thành phố</label>
+                <label class="block text-[11px] text-[#6F6A40] mb-1">Quận / Thành phố</label>
                 <select id="paDistrict" class="bn-input">
                   <option value="binh-thanh">Quận Bình Thạnh</option>
                   <option value="quan-1">Quận 1</option>
@@ -175,29 +175,29 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div class="sm:col-span-2">
-                <label class="block text-[11px] text-[#6B6B6B] mb-1">Địa chỉ cửa hàng *</label>
+                <label class="block text-[11px] text-[#6F6A40] mb-1">Địa chỉ cửa hàng *</label>
                 <input id="paAddress" type="text" required placeholder="123 Đường D2, P.25, Q. Bình Thạnh" class="bn-input" />
               </div>
               <div>
-                <label class="block text-[11px] text-[#6B6B6B] mb-1">Giờ mở cửa</label>
+                <label class="block text-[11px] text-[#6F6A40] mb-1">Giờ mở cửa</label>
                 <input id="paHours" type="text" value="07:30 - 21:00" class="bn-input" />
               </div>
             </div>
             <div>
-              <label class="block text-[11px] text-[#6B6B6B] mb-1">Giới thiệu ngắn về tiệm</label>
+              <label class="block text-[11px] text-[#6F6A40] mb-1">Giới thiệu ngắn về tiệm</label>
               <textarea id="paDesc" rows="2" placeholder="Phong cách bánh/hoa, số mẻ ra lò mỗi ngày..." class="bn-input"></textarea>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-[#F0F0F0]">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-[#F3ECE0]">
               <div>
-                <label class="block text-[11px] text-[#6B6B6B] mb-1">Email đăng nhập dự kiến *</label>
+                <label class="block text-[11px] text-[#6F6A40] mb-1">Email đăng nhập dự kiến *</label>
                 <input id="paEmail" type="email" required placeholder="shop@domain.vn" class="bn-input" />
               </div>
               <div>
-                <label class="block text-[11px] text-[#6B6B6B] mb-1">Mật khẩu dự kiến (tối thiểu 6 ký tự) *</label>
+                <label class="block text-[11px] text-[#6F6A40] mb-1">Mật khẩu dự kiến (tối thiểu 6 ký tự) *</label>
                 <input id="paPassword" type="password" required minlength="6" class="bn-input" />
               </div>
             </div>
-            <button type="submit" class="w-full py-3.5 text-xs uppercase tracking-wider font-medium text-white bg-[#000000] hover:bg-[#333333] rounded-full transition-colors">
+            <button type="submit" class="w-full py-3.5 text-xs uppercase tracking-wider font-semibold text-[#3B2022] bg-[#EFA0A3] hover:bg-[#E38B8F] rounded-full transition-colors">
               Gửi hồ sơ chờ duyệt
             </button>
           </form>
@@ -205,69 +205,69 @@
       </div>
 
       <!-- Right: Quick-fill Demo Accounts Panel -->
-      <aside class="lg:col-span-5 border border-[#E4E4E4] rounded-2xl p-6 bg-[#FAFAFA] space-y-4 text-xs">
+      <aside class="lg:col-span-5 border border-[#C8DBE4] rounded-2xl p-6 bg-[#C8DBE4]/30 space-y-4 text-xs">
         <div>
-          <p class="text-[10.5px] uppercase tracking-[0.14em] text-[#6B6B6B] font-semibold">Tài khoản thử nhanh</p>
-          <h2 class="text-xl font-serif text-[#000000] mt-1">Chọn vai trò để đăng nhập mẫu</h2>
-          <p class="text-[11px] text-[#6B6B6B] mt-1">Bấm vào từng dòng để điền nhanh email và mật khẩu vào khung đăng nhập bên trái.</p>
+          <p class="text-[10.5px] uppercase tracking-[0.14em] text-[#6F6A40] font-semibold">Tài khoản thử nhanh</p>
+          <h2 class="text-xl font-serif text-[#3A391E] mt-1">Chọn vai trò để đăng nhập mẫu</h2>
+          <p class="text-[11px] text-[#6F6A40] mt-1">Bấm vào từng dòng để điền nhanh email và mật khẩu vào khung đăng nhập bên trái.</p>
         </div>
 
         <div class="space-y-2.5">
-          <div class="text-[10px] uppercase tracking-wider font-semibold text-[#6B6B6B]">1. Chủ sở hữu trang web (Admin)</div>
-          <button type="button" onclick="quickFillLogin('admin@bloomnow.vn', 'admin123')" class="w-full text-left p-3 rounded-xl bg-white border border-[#E4E4E4] hover:border-[#000000] transition-colors flex items-center justify-between gap-2">
+          <div class="text-[10px] uppercase tracking-wider font-semibold text-[#6F6A40]">1. Chủ sở hữu trang web (Admin)</div>
+          <button type="button" onclick="quickFillLogin('admin@bloomnow.vn', 'admin123')" class="w-full text-left p-3 rounded-xl bg-white border border-[#E9E1D2] hover:border-[#B7B15A] transition-colors flex items-center justify-between gap-2">
             <div>
-              <div class="font-semibold text-[#000000]">Võ Đức Chí Công</div>
-              <div class="font-mono text-[11px] text-[#6B6B6B]">admin@bloomnow.vn / admin123</div>
+              <div class="font-semibold text-[#3A391E]">Võ Đức Chí Công</div>
+              <div class="font-mono text-[11px] text-[#6F6A40]">admin@bloomnow.vn / admin123</div>
             </div>
             <span class="bn-badge bn-badge-dark">Admin</span>
           </button>
         </div>
 
         <div class="space-y-2">
-          <div class="text-[10px] uppercase tracking-wider font-semibold text-[#6B6B6B]">2. Cửa hàng đối tác (4 tiệm)</div>
-          <button type="button" onclick="quickFillLogin('bolat@bloomnow.vn', 'seller123')" class="w-full text-left p-2.5 rounded-xl bg-white border border-[#E4E4E4] hover:border-[#000000] transition-colors flex items-center justify-between gap-2">
+          <div class="text-[10px] uppercase tracking-wider font-semibold text-[#6F6A40]">2. Cửa hàng đối tác (4 tiệm)</div>
+          <button type="button" onclick="quickFillLogin('bolat@bloomnow.vn', 'seller123')" class="w-full text-left p-2.5 rounded-xl bg-white border border-[#E9E1D2] hover:border-[#B7B15A] transition-colors flex items-center justify-between gap-2">
             <div>
-              <div class="font-semibold text-[#000000]">Tiệm Bánh Bơ Lạt (Phí 8.5%)</div>
-              <div class="font-mono text-[10.5px] text-[#6B6B6B]">bolat@bloomnow.vn / seller123</div>
+              <div class="font-semibold text-[#3A391E]">Tiệm Bánh Bơ Lạt (Phí 8.5%)</div>
+              <div class="font-mono text-[10.5px] text-[#6F6A40]">bolat@bloomnow.vn / seller123</div>
             </div>
             <span class="bn-badge bn-badge-soft">Seller</span>
           </button>
-          <button type="button" onclick="quickFillLogin('nhanang@bloomnow.vn', 'seller123')" class="w-full text-left p-2.5 rounded-xl bg-white border border-[#E4E4E4] hover:border-[#000000] transition-colors flex items-center justify-between gap-2">
+          <button type="button" onclick="quickFillLogin('nhanang@bloomnow.vn', 'seller123')" class="w-full text-left p-2.5 rounded-xl bg-white border border-[#E9E1D2] hover:border-[#B7B15A] transition-colors flex items-center justify-between gap-2">
             <div>
-              <div class="font-semibold text-[#000000]">Florist Nhà Nắng (Phí 5.5%)</div>
-              <div class="font-mono text-[10.5px] text-[#6B6B6B]">nhanang@bloomnow.vn / seller123</div>
+              <div class="font-semibold text-[#3A391E]">Florist Nhà Nắng (Phí 5.5%)</div>
+              <div class="font-mono text-[10.5px] text-[#6F6A40]">nhanang@bloomnow.vn / seller123</div>
             </div>
             <span class="bn-badge bn-badge-soft">Seller</span>
           </button>
-          <button type="button" onclick="quickFillLogin('menuong@bloomnow.vn', 'seller123')" class="w-full text-left p-2.5 rounded-xl bg-white border border-[#E4E4E4] hover:border-[#000000] transition-colors flex items-center justify-between gap-2">
+          <button type="button" onclick="quickFillLogin('menuong@bloomnow.vn', 'seller123')" class="w-full text-left p-2.5 rounded-xl bg-white border border-[#E9E1D2] hover:border-[#B7B15A] transition-colors flex items-center justify-between gap-2">
             <div>
-              <div class="font-semibold text-[#000000]">Mẻ Nướng Sài Gòn (Phí 8.5%)</div>
-              <div class="font-mono text-[10.5px] text-[#6B6B6B]">menuong@bloomnow.vn / seller123</div>
+              <div class="font-semibold text-[#3A391E]">Mẻ Nướng Sài Gòn (Phí 8.5%)</div>
+              <div class="font-mono text-[10.5px] text-[#6F6A40]">menuong@bloomnow.vn / seller123</div>
             </div>
             <span class="bn-badge bn-badge-soft">Seller</span>
           </button>
-          <button type="button" onclick="quickFillLogin('cucdai@bloomnow.vn', 'seller123')" class="w-full text-left p-2.5 rounded-xl bg-white border border-[#E4E4E4] hover:border-[#000000] transition-colors flex items-center justify-between gap-2">
+          <button type="button" onclick="quickFillLogin('cucdai@bloomnow.vn', 'seller123')" class="w-full text-left p-2.5 rounded-xl bg-white border border-[#E9E1D2] hover:border-[#B7B15A] transition-colors flex items-center justify-between gap-2">
             <div>
-              <div class="font-semibold text-[#000000]">Tiệm Hoa Cúc Dại (Phí 12%)</div>
-              <div class="font-mono text-[10.5px] text-[#6B6B6B]">cucdai@bloomnow.vn / seller123</div>
+              <div class="font-semibold text-[#3A391E]">Tiệm Hoa Cúc Dại (Phí 12%)</div>
+              <div class="font-mono text-[10.5px] text-[#6F6A40]">cucdai@bloomnow.vn / seller123</div>
             </div>
             <span class="bn-badge bn-badge-soft">Seller</span>
           </button>
         </div>
 
         <div class="space-y-2">
-          <div class="text-[10px] uppercase tracking-wider font-semibold text-[#6B6B6B]">3. Người mua (Cá nhân &amp; B2B)</div>
-          <button type="button" onclick="quickFillLogin('thunguyen@gmail.com', 'buyer123')" class="w-full text-left p-2.5 rounded-xl bg-white border border-[#E4E4E4] hover:border-[#000000] transition-colors flex items-center justify-between gap-2">
+          <div class="text-[10px] uppercase tracking-wider font-semibold text-[#6F6A40]">3. Người mua (Cá nhân &amp; B2B)</div>
+          <button type="button" onclick="quickFillLogin('thunguyen@gmail.com', 'buyer123')" class="w-full text-left p-2.5 rounded-xl bg-white border border-[#E9E1D2] hover:border-[#B7B15A] transition-colors flex items-center justify-between gap-2">
             <div>
-              <div class="font-semibold text-[#000000]">Nguyễn Minh Thư</div>
-              <div class="font-mono text-[10.5px] text-[#6B6B6B]">thunguyen@gmail.com / buyer123</div>
+              <div class="font-semibold text-[#3A391E]">Nguyễn Minh Thư</div>
+              <div class="font-mono text-[10.5px] text-[#6F6A40]">thunguyen@gmail.com / buyer123</div>
             </div>
             <span class="bn-badge bn-badge-outline">Cá nhân</span>
           </button>
-          <button type="button" onclick="quickFillLogin('ketoan@minhkhang.vn', 'b2b123')" class="w-full text-left p-2.5 rounded-xl bg-white border border-[#E4E4E4] hover:border-[#000000] transition-colors flex items-center justify-between gap-2">
+          <button type="button" onclick="quickFillLogin('ketoan@minhkhang.vn', 'b2b123')" class="w-full text-left p-2.5 rounded-xl bg-white border border-[#E9E1D2] hover:border-[#B7B15A] transition-colors flex items-center justify-between gap-2">
             <div>
-              <div class="font-semibold text-[#000000]">Công ty Minh Khang</div>
-              <div class="font-mono text-[10.5px] text-[#6B6B6B]">ketoan@minhkhang.vn / b2b123</div>
+              <div class="font-semibold text-[#3A391E]">Công ty Minh Khang</div>
+              <div class="font-mono text-[10.5px] text-[#6F6A40]">ketoan@minhkhang.vn / b2b123</div>
             </div>
             <span class="bn-badge bn-badge-ok">B2B</span>
           </button>

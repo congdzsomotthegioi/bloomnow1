@@ -37,8 +37,8 @@ function setCategory(cat, skipUrl = false) {
     const isSubRow = btn.dataset.cat.startsWith('occ-') || btn.dataset.cat === 'truot-gia';
     const pad = isSubRow ? 'px-3.5 py-2' : 'px-4 py-2';
     btn.className = active
-      ? `cat-pill shrink-0 inline-flex items-center gap-1.5 ${pad} rounded-full text-xs font-semibold bg-[#000000] text-white border border-[#000000] transition-colors`
-      : `cat-pill shrink-0 inline-flex items-center gap-1.5 ${pad} rounded-full text-xs font-medium bg-white text-[#333333] border border-[#E4E4E4] hover:border-[#000000] transition-colors`;
+      ? `cat-pill shrink-0 inline-flex items-center gap-1.5 ${pad} rounded-full text-xs font-semibold bg-[#B7B15A] text-[#2F2E14] border border-[#B7B15A] transition-colors`
+      : `cat-pill shrink-0 inline-flex items-center gap-1.5 ${pad} rounded-full text-xs font-medium bg-white text-[#4D4A2B] border border-[#E9E1D2] hover:border-[#B7B15A] transition-colors`;
   });
   if (!skipUrl) syncExploreUrl();
   renderExploreFeed();
@@ -49,8 +49,8 @@ function setSlot(slot, skipUrl = false) {
   document.querySelectorAll('.slot-pill').forEach(btn => {
     const active = btn.dataset.slot === slot;
     btn.className = active
-      ? 'slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#EFEFEF] text-[#000000] border border-[#000000] transition-colors'
-      : 'slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6B6B6B] border border-[#E4E4E4] hover:text-[#000000] transition-colors';
+      ? 'slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#EBEBBF] text-[#3A391E] border border-[#B7B15A] transition-colors'
+      : 'slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6F6A40] border border-[#E9E1D2] hover:text-[#3A391E] transition-colors';
   });
   if (!skipUrl) syncExploreUrl();
   renderExploreFeed();
@@ -61,8 +61,8 @@ function setRadius(r) {
   document.querySelectorAll('.rad-pill').forEach(btn => {
     const active = Number(btn.dataset.rad) === r;
     btn.className = active
-      ? 'rad-pill px-3 py-1 rounded-full text-xs font-semibold bg-[#000000] text-white transition-colors'
-      : 'rad-pill px-3 py-1 rounded-full text-xs font-medium text-[#6B6B6B] hover:text-[#000000] transition-colors';
+      ? 'rad-pill px-3 py-1 rounded-full text-xs font-semibold bg-[#B7B15A] text-[#2F2E14] transition-colors'
+      : 'rad-pill px-3 py-1 rounded-full text-xs font-medium text-[#6F6A40] hover:text-[#3A391E] transition-colors';
   });
   renderExploreFeed();
 }
@@ -138,10 +138,10 @@ function renderExploreFeed() {
   const grid = document.getElementById('productGrid');
   if (visibleList.length === 0) {
     grid.innerHTML = `
-      <div class="col-span-full bg-white border border-[#E4E4E4] rounded-2xl p-12 text-center space-y-3">
-        <p class="text-lg font-serif text-[#000000]">Chưa tìm thấy mẻ bánh hoặc mẫu hoa phù hợp</p>
-        <p class="text-xs text-[#6B6B6B] max-w-sm mx-auto">Thử mở rộng bán kính giao hàng hoặc xóa bớt bộ lọc hiện tại.</p>
-        <button type="button" onclick="resetAllFilters()" class="px-5 py-2.5 text-xs font-medium text-white bg-[#000000] hover:bg-[#333333] rounded-full">Xem tất cả sản phẩm</button>
+      <div class="col-span-full bg-white border border-[#E9E1D2] rounded-2xl p-12 text-center space-y-3">
+        <p class="text-lg font-serif text-[#3A391E]">Chưa tìm thấy mẻ bánh hoặc mẫu hoa phù hợp</p>
+        <p class="text-xs text-[#6F6A40] max-w-sm mx-auto">Thử mở rộng bán kính giao hàng hoặc xóa bớt bộ lọc hiện tại.</p>
+        <button type="button" onclick="resetAllFilters()" class="px-5 py-2.5 text-xs font-semibold text-[#3B2022] bg-[#EFA0A3] hover:bg-[#E38B8F] rounded-full">Xem tất cả sản phẩm</button>
       </div>
     `;
     return;

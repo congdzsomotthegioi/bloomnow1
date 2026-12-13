@@ -31,9 +31,9 @@ function showAuthAlert(msg, kind = 'error') {
   const box = document.getElementById('authAlertBox');
   if (!box) return;
   const styles = {
-    error: 'bg-[#FEF2F2] border-[#FECACA] text-[#991B1B]',
-    success: 'bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46]',
-    info: 'bg-[#F5F5F5] border-[#E4E4E4] text-[#000000]'
+    error: 'bg-[#FFE8E7] border-[#EFA0A3] text-[#7D2E34]',
+    success: 'bg-[#EDF0D0] border-[#B7B15A] text-[#464A1B]',
+    info: 'bg-[#FFE8E7] border-[#E9E1D2] text-[#3A391E]'
   };
   box.className = `border rounded-xl px-4 py-3 text-xs leading-relaxed ${styles[kind] || styles.info}`;
   box.textContent = msg;
@@ -151,8 +151,8 @@ function renderAlreadySignedInBanner() {
         <span class="bn-badge bn-badge-soft ml-1">${escapeHtml(getRoleLabel(user))}</span>
       </div>
       <div class="flex items-center gap-2">
-        <a href="${getDefaultHomeForUser(user)}" class="px-3.5 py-1.5 rounded-full bg-[#000000] text-white text-[11px] font-medium">Vào trang của tôi</a>
-        <button type="button" onclick="logoutUser('login.html')" class="no-upper px-3.5 py-1.5 rounded-full border border-[#D9D9D9] bg-white text-[11px] font-medium hover:border-[#000000]">Đăng xuất</button>
+        <a href="${getDefaultHomeForUser(user)}" class="px-3.5 py-1.5 rounded-full bg-[#EFA0A3] text-[#3B2022] text-[11px] font-semibold">Vào trang của tôi</a>
+        <button type="button" onclick="logoutUser('login.html')" class="no-upper px-3.5 py-1.5 rounded-full border border-[#E3D8C6] bg-white text-[11px] font-medium hover:border-[#B7B15A]">Đăng xuất</button>
       </div>
     </div>
   `;

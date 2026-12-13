@@ -11,27 +11,27 @@
   <script src="assets/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="assets/css/theme.css" />
 </head>
-<body class="bg-[#FFFFFF] text-[#000000]">
+<body class="bg-[#FFFAF4] text-[#3A391E]">
   <div id="app-header"></div>
 
 
   <main class="max-w-7xl mx-auto px-3.5 sm:px-6 space-y-8 page-shell">
-    <div id="freshnessTickerBar" class="bg-[#000000] text-white rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+    <div id="freshnessTickerBar" class="rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
       <div class="space-y-2.5 max-w-2xl">
-        <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-[#CFCFCF]">
-          <span class="w-2 h-2 rounded-full bg-white live-dot"></span>
+        <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-[#283E4A] font-semibold">
+          <span class="w-2 h-2 rounded-full bg-[#EFA0A3] live-dot"></span>
           Dynamic Freshness Pricing
         </div>
-        <h1 class="text-3xl sm:text-4xl font-serif text-white">Sàn Trượt Giá Nhiệt Độ</h1>
-        <p id="tickerFormulaDesc" class="text-xs sm:text-sm text-[#D4D4D4] leading-relaxed">
+        <h1 class="text-3xl sm:text-4xl font-serif text-[#1F313B]">Sàn Trượt Giá Nhiệt Độ</h1>
+        <p id="tickerFormulaDesc" class="text-xs sm:text-sm text-[#283E4A] leading-relaxed">
           Giá tự động điều chỉnh theo độ tươi thực tế (Bánh nóng trượt nhanh 12 phút, Bánh lạnh trượt đều 35 phút, Hoa tươi trượt cuối ngày). Có Giá Sàn Mù bảo vệ tiệm và Phanh Bật Giá đóng băng 20 phút ngay khi có người chốt.
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-        <button type="button" onclick="simulateDecayStep()" class="px-5 py-2.5 rounded-full text-xs font-medium bg-white text-black hover:bg-[#E5E5E5] transition-colors">
+        <button type="button" onclick="simulateDecayStep()" class="no-upper px-5 py-2.5 rounded-full text-xs font-semibold bg-[#FFFAF4] text-[#1F313B] hover:bg-[#EBEBBF] transition-colors">
           Tua nhanh 1 nhịp trượt giá (Demo)
         </button>
-        <a href="#limit-orders" class="px-4 py-2.5 rounded-full text-xs font-medium border border-white/30 text-white hover:bg-white/10 transition-colors">
+        <a href="#limit-orders" class="px-4 py-2.5 rounded-full text-xs font-medium border border-[#1F313B]/35 text-[#1F313B] hover:bg-[#FFFAF4]/40 transition-colors">
           Sổ lệnh chờ (<span data-limit-badge class="tabular-nums">0</span>)
         </a>
       </div>
@@ -41,23 +41,23 @@
 
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <button type="button" onclick="setCurveFilter('all')" data-curve="all" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-[#000000] text-white border border-[#000000]">Tất cả đường cong</button>
-        <button type="button" onclick="setCurveFilter('heat')" data-curve="heat" class="cat-pill px-4 py-2 rounded-full text-xs font-medium bg-white text-[#555555] border border-[#E4E4E4] hover:border-[#000000]">Bánh nóng (12 phút)</button>
-        <button type="button" onclick="setCurveFilter('chilled')" data-curve="chilled" class="cat-pill px-4 py-2 rounded-full text-xs font-medium bg-white text-[#555555] border border-[#E4E4E4] hover:border-[#000000]">Bánh lạnh &amp; Đồ uống (35 phút)</button>
-        <button type="button" onclick="setCurveFilter('floral')" data-curve="floral" class="cat-pill px-4 py-2 rounded-full text-xs font-medium bg-white text-[#555555] border border-[#E4E4E4] hover:border-[#000000]">Hoa tươi (60 phút)</button>
+        <button type="button" onclick="setCurveFilter('all')" data-curve="all" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-[#B7B15A] text-[#2F2E14] border border-[#B7B15A]">Tất cả đường cong</button>
+        <button type="button" onclick="setCurveFilter('heat')" data-curve="heat" class="cat-pill px-4 py-2 rounded-full text-xs font-medium bg-white text-[#595634] border border-[#E9E1D2] hover:border-[#B7B15A]">Bánh nóng (12 phút)</button>
+        <button type="button" onclick="setCurveFilter('chilled')" data-curve="chilled" class="cat-pill px-4 py-2 rounded-full text-xs font-medium bg-white text-[#595634] border border-[#E9E1D2] hover:border-[#B7B15A]">Bánh lạnh &amp; Đồ uống (35 phút)</button>
+        <button type="button" onclick="setCurveFilter('floral')" data-curve="floral" class="cat-pill px-4 py-2 rounded-full text-xs font-medium bg-white text-[#595634] border border-[#E9E1D2] hover:border-[#B7B15A]">Hoa tươi (60 phút)</button>
       </div>
-      <span class="text-xs text-[#6B6B6B]">Sắp xếp theo mẻ gần nhịp giảm nhất</span>
+      <span class="text-xs text-[#6F6A40]">Sắp xếp theo mẻ gần nhịp giảm nhất</span>
     </div>
 
     <div id="tickerProductGrid" class="bn-grid-4"></div>
 
-    <section id="limit-orders" class="pt-10 border-t border-[#E4E4E4] space-y-4 scroll-mt-24">
+    <section id="limit-orders" class="pt-10 border-t border-[#E9E1D2] space-y-4 scroll-mt-24">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p class="text-[11px] uppercase tracking-[0.14em] text-[#6B6B6B]">Khớp lệnh tự động</p>
-          <h2 class="text-2xl sm:text-3xl font-serif text-[#000000] mt-1">Sổ Lệnh Chờ của bạn</h2>
+          <p class="text-[11px] uppercase tracking-[0.14em] text-[#6F6A40]">Khớp lệnh tự động</p>
+          <h2 class="text-2xl sm:text-3xl font-serif text-[#3A391E] mt-1">Sổ Lệnh Chờ của bạn</h2>
         </div>
-        <button type="button" onclick="simulateDecayStep()" class="px-4 py-2 text-xs font-medium border border-[#000000] rounded-full hover:bg-[#000000] hover:text-white transition-colors">
+        <button type="button" onclick="simulateDecayStep()" class="px-4 py-2 text-xs font-medium border border-[#B7B15A] rounded-full hover:bg-[#EFA0A3] hover:text-[#3B2022] hover:border-[#EFA0A3] transition-colors">
           Thử tua nhịp để kiểm tra khớp lệnh
         </button>
       </div>

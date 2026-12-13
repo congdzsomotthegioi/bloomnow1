@@ -277,7 +277,7 @@ function formatCountdownMMSS(sec) {
 
 function fallbackImg(el, label) {
   el.onerror = null;
-  el.src = `https://placehold.co/600x450/F5F5F5/6B6B6B?text=${encodeURIComponent(label || 'BloomNow')}`;
+  el.src = `https://placehold.co/600x450/FFE8E7/595634?text=${encodeURIComponent(label || 'BloomNow')}`;
 }
 
 function getShop(shopId) {
@@ -395,27 +395,27 @@ function renderCardTickerHtml(p) {
 
   if (tk.reboundFreezeSec > 0) {
     return `
-      <div class="mt-2.5 px-2.5 py-1.5 rounded-xl bg-[#EFEFEF] border border-[#000000]/25 text-[10px] flex items-center justify-between gap-1.5">
-        <span class="font-semibold text-[#000000] truncate">Vừa có người chốt • Đóng băng <span class="font-mono tabular-nums" data-ticker-id="${p.id}">${formatCountdownMMSS(tk.reboundFreezeSec)}</span></span>
+      <div class="mt-2.5 px-2.5 py-1.5 rounded-xl bg-[#C8DBE4] border border-[#97B3C2] text-[10px] flex items-center justify-between gap-1.5">
+        <span class="font-semibold text-[#1F313B] truncate">Vừa có người chốt • Đóng băng <span class="font-mono tabular-nums" data-ticker-id="${p.id}">${formatCountdownMMSS(tk.reboundFreezeSec)}</span></span>
       </div>
     `;
   }
 
   if (tk.atFloor) {
     return `
-      <div class="mt-2.5 px-2.5 py-1.5 rounded-xl bg-[#F5F5F5] border border-[#D9D9D9] text-[10px] flex items-center justify-between gap-1.5">
-        <span class="font-semibold text-[#555555] truncate">Đã chạm giá bảo toàn của tiệm</span>
+      <div class="mt-2.5 px-2.5 py-1.5 rounded-xl bg-[#EBEBBF] border border-[#B7B15A] text-[10px] flex items-center justify-between gap-1.5">
+        <span class="font-semibold text-[#363518] truncate">Đã chạm giá bảo toàn của tiệm</span>
       </div>
     `;
   }
 
   return `
-    <div class="mt-2.5 px-2.5 py-1.5 rounded-xl bg-[#F5F5F5]/80 border border-[#DADADA] text-[10px] flex items-center justify-between gap-1.5">
+    <div class="mt-2.5 px-2.5 py-1.5 rounded-xl bg-[#FFE8E7] border border-[#FFCDCC] text-[10px] flex items-center justify-between gap-1.5">
       <div class="min-w-0 truncate">
-        <span class="font-semibold text-[#000000]">${tk.curveLabel}:</span>
-        <span class="text-[#333333]">Còn <strong class="font-mono tabular-nums" data-ticker-id="${p.id}">${formatCountdownMMSS(tk.remainingSec)}</strong> -${formatVND(tk.stepAmount)}</span>
+        <span class="font-semibold text-[#3A391E]">${tk.curveLabel}:</span>
+        <span class="text-[#4D4A2B]">Còn <strong class="font-mono tabular-nums" data-ticker-id="${p.id}">${formatCountdownMMSS(tk.remainingSec)}</strong> -${formatVND(tk.stepAmount)}</span>
       </div>
-      <button type="button" onclick="openLimitOrderModal('${p.id}')" class="no-upper shrink-0 px-2 py-0.5 rounded-full font-semibold transition-colors ${myOrdersCount > 0 ? 'bg-[#000000] text-white' : 'bg-white text-[#000000] border border-[#DADADA] hover:bg-[#000000] hover:text-white'}">
+      <button type="button" onclick="openLimitOrderModal('${p.id}')" class="no-upper shrink-0 px-2 py-0.5 rounded-full font-semibold transition-colors ${myOrdersCount > 0 ? 'bg-[#EFA0A3] text-[#3B2022]' : 'bg-[#FFFAF4] text-[#3B2022] border border-[#EFA0A3] hover:bg-[#EFA0A3] hover:text-[#3B2022]'}">
         ${myOrdersCount > 0 ? `Đã đặt (${myOrdersCount})` : 'Lệnh chờ'}
       </button>
     </div>
@@ -432,23 +432,23 @@ function renderProductCardHtml(p) {
     : (p.stock === 1 ? `Duy nhất 1 ${p.unit}` : `Còn ${p.stock} ${p.unit}`);
 
   return `
-    <article class="group bg-white border border-[#ECECEC] hover:border-[#000000] rounded-2xl overflow-hidden flex flex-col transition-colors duration-200 ${soldOut ? 'opacity-65 grayscale-[20%]' : ''}">
-      <a href="product.html?id=${encodeURIComponent(p.id)}" class="block relative aspect-[4/3] bg-[#F5F5F5] overflow-hidden">
+    <article class="group bg-white border border-[#EDE4D6] hover:border-[#B7B15A] rounded-2xl overflow-hidden flex flex-col transition-colors duration-200 ${soldOut ? 'opacity-65 grayscale-[20%]' : ''}">
+      <a href="product.html?id=${encodeURIComponent(p.id)}" class="block relative aspect-[4/3] bg-[#FFE8E7] overflow-hidden">
         <img src="${p.images[0]}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="fallbackImg(this, '${p.sku}')" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" />
-        <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 via-black/10 to-transparent pointer-events-none"></div>
+        <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#3A3422]/45 via-[#3A3422]/10 to-transparent pointer-events-none"></div>
 
-        <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-semibold rounded-full bg-[#000000]/90 backdrop-blur-md text-white">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#FFFFFF]"></span>
+        <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-semibold rounded-full bg-[#3A391E]/85 backdrop-blur-md text-[#FFFAF4]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#EBEBBF]"></span>
           ${escapeHtml(p.timestamp)}
         </span>
 
-        ${p.isEod ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-1 text-[10px] font-bold rounded-full bg-[#F5F5F5]/95 text-[#555555] border border-[#D9D9D9]">${escapeHtml(p.eodDiscountLabel || 'Ưu đãi cuối ngày')}</span>` : ''}
+        ${p.isEod ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-1 text-[10px] font-bold rounded-full bg-[#FFCDCC]/95 text-[#4E2628] border border-[#EFA0A3]">${escapeHtml(p.eodDiscountLabel || 'Ưu đãi cuối ngày')}</span>` : ''}
 
         <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
-          <span class="px-2.5 py-0.5 text-[10px] font-bold rounded-full ${soldOut || p.stock === 1 ? 'bg-[#000000] text-white' : 'bg-white/95 text-[#000000]'}">
+          <span class="px-2.5 py-0.5 text-[10px] font-bold rounded-full ${soldOut ? 'bg-[#3A391E]/85 text-[#FFFAF4]' : (p.stock === 1 ? 'bg-[#EFA0A3] text-[#3B2022]' : 'bg-[#FFFAF4]/95 text-[#3A391E]')}">
             ${stockText}
           </span>
-          <span class="px-2 py-0.5 text-[10px] font-mono font-semibold rounded-full bg-black/55 text-white/95 tabular-nums">
+          <span class="px-2 py-0.5 text-[10px] font-mono font-semibold rounded-full bg-[#3A391E]/65 text-[#FFFAF4] tabular-nums">
             ${escapeHtml(p.sku)}
           </span>
         </div>
@@ -456,42 +456,42 @@ function renderProductCardHtml(p) {
 
       <div class="p-4 flex-1 flex flex-col">
         <div class="flex items-center justify-between gap-2 text-[11px] mb-1.5">
-          <a href="store.html?id=${encodeURIComponent(shop.id)}" class="inline-flex items-center gap-1.5 font-semibold text-[#000000] truncate hover:underline">
-            <img src="${shop.avatar}" alt="${escapeHtml(shop.name)}" onerror="fallbackImg(this, 'S')" class="w-4 h-4 rounded-full object-cover border border-[#E4E4E4] shrink-0" />
+          <a href="store.html?id=${encodeURIComponent(shop.id)}" class="inline-flex items-center gap-1.5 font-semibold text-[#3A391E] truncate hover:underline">
+            <img src="${shop.avatar}" alt="${escapeHtml(shop.name)}" onerror="fallbackImg(this, 'S')" class="w-4 h-4 rounded-full object-cover border border-[#E9E1D2] shrink-0" />
             <span class="truncate">${escapeHtml(shop.name)}</span>
           </a>
-          <span class="shrink-0 text-[10px] font-semibold text-[#6B6B6B] bg-[#FFFFFF] px-2 py-0.5 rounded-full border border-[#E4E4E4] tabular-nums">
+          <span class="shrink-0 text-[10px] font-semibold text-[#6F6A40] bg-[#FFFAF4] px-2 py-0.5 rounded-full border border-[#E9E1D2] tabular-nums">
             ${km} km • ${eta}
           </span>
         </div>
 
-        <h3 class="text-[17px] leading-snug line-clamp-2 text-[#000000]">
+        <h3 class="text-[17px] leading-snug line-clamp-2 text-[#3A391E]">
           <a href="product.html?id=${encodeURIComponent(p.id)}" class="hover:underline underline-offset-2">${escapeHtml(p.name)}</a>
         </h3>
 
-        <div class="text-[11px] text-[#6B6B6B] mt-2 flex items-center gap-1.5 tabular-nums">
-          <span>Đã bán <strong class="text-[#000000]">${p.soldTotal}</strong></span>
-          <span class="text-[#D2D2D2]">•</span>
+        <div class="text-[11px] text-[#6F6A40] mt-2 flex items-center gap-1.5 tabular-nums">
+          <span>Đã bán <strong class="text-[#3A391E]">${p.soldTotal}</strong></span>
+          <span class="text-[#DFD5C3]">•</span>
           <span>TB ${p.avgPerDay}/ngày</span>
         </div>
 
         ${renderCardTickerHtml(p)}
 
-        <div class="mt-auto pt-3.5 border-t border-[#F5F5F5] flex items-center justify-between gap-2">
+        <div class="mt-auto pt-3.5 border-t border-[#F3ECE0] flex items-center justify-between gap-2">
           <div>
-            <div class="text-base font-extrabold text-[#000000] tabular-nums leading-none">${formatVND(p.price)}</div>
+            <div class="text-base font-extrabold text-[#3A391E] tabular-nums leading-none">${formatVND(p.price)}</div>
             ${(p.originalPrice && p.originalPrice > p.price)
-              ? `<div class="text-[11px] text-[#9A9A9A] line-through tabular-nums mt-0.5">${formatVND(p.originalPrice)}</div>`
-              : `<div class="text-[10px] text-[#6B6B6B] mt-0.5">Giá niêm yết</div>`}
+              ? `<div class="text-[11px] text-[#9E9973] line-through tabular-nums mt-0.5">${formatVND(p.originalPrice)}</div>`
+              : `<div class="text-[10px] text-[#6F6A40] mt-0.5">Giá niêm yết</div>`}
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
-            <a href="product.html?id=${encodeURIComponent(p.id)}" class="px-2.5 py-2 text-xs font-semibold text-[#000000] bg-[#FFFFFF] hover:bg-[#F5F5F5] border border-[#E4E4E4] rounded-full transition-colors">
+            <a href="product.html?id=${encodeURIComponent(p.id)}" class="px-2.5 py-2 text-xs font-semibold text-[#3A391E] bg-[#FFFAF4] hover:bg-[#FFE8E7] border border-[#E9E1D2] rounded-full transition-colors">
               Chi tiết
             </a>
             ${soldOut
-              ? `<button type="button" disabled class="px-3.5 py-2 text-xs font-semibold bg-[#E4E4E4] text-[#6B6B6B] rounded-full cursor-not-allowed">Hết hàng</button>`
-              : `<button type="button" onclick="addProductToCart('${p.id}')" class="px-3.5 py-2 text-xs font-bold text-white bg-[#000000] hover:bg-[#333333] rounded-full active:scale-95 transition-all">+ Thêm</button>`}
+              ? `<button type="button" disabled class="px-3.5 py-2 text-xs font-semibold bg-[#EAE2D3] text-[#6F6A40] rounded-full cursor-not-allowed">Hết hàng</button>`
+              : `<button type="button" onclick="addProductToCart('${p.id}')" class="px-3.5 py-2 text-xs font-bold text-[#3B2022] bg-[#EFA0A3] hover:bg-[#E38B8F] rounded-full active:scale-95 transition-all">+ Thêm</button>`}
           </div>
         </div>
       </div>
@@ -501,17 +501,17 @@ function renderProductCardHtml(p) {
 
 function renderReviewCardsHtml(reviews) {
   if (!reviews || !reviews.length) {
-    return `<div class="text-xs text-[#6B6B6B] bg-white border border-[#E4E4E4] p-5 rounded-2xl">Chưa có đánh giá nào. Hãy là người đầu tiên chia sẻ ảnh thực tế!</div>`;
+    return `<div class="text-xs text-[#6F6A40] bg-white border border-[#E9E1D2] p-5 rounded-2xl">Chưa có đánh giá nào. Hãy là người đầu tiên chia sẻ ảnh thực tế!</div>`;
   }
   return reviews.map(r => `
-    <div class="bg-white border border-[#E4E4E4] rounded-2xl p-4 text-xs space-y-1.5">
+    <div class="bg-white border border-[#E9E1D2] rounded-2xl p-4 text-xs space-y-1.5">
       <div class="flex items-center justify-between">
-        <span class="font-bold text-[#000000]">${escapeHtml(r.user)}</span>
-        <span class="text-[11px] text-[#6B6B6B]">${escapeHtml(r.date)}</span>
+        <span class="font-bold text-[#3A391E]">${escapeHtml(r.user)}</span>
+        <span class="text-[11px] text-[#6F6A40]">${escapeHtml(r.date)}</span>
       </div>
-      <div class="text-[#555555] text-[11px]">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)} <span class="text-[#000000] font-semibold ml-1.5 bg-[#EFEFEF] px-2 py-0.5 rounded-full text-[10px]">Đã mua hàng</span></div>
-      <p class="text-[#000000] leading-relaxed pt-0.5">${escapeHtml(r.text)}</p>
-      ${r.photo ? `<img src="${r.photo}" alt="Ảnh khách chụp" onerror="this.style.display='none'" class="w-20 h-20 rounded-xl object-cover border border-[#E4E4E4] mt-1.5" />` : ''}
+      <div class="text-[#595634] text-[11px]">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)} <span class="text-[#3A391E] font-semibold ml-1.5 bg-[#EBEBBF] px-2 py-0.5 rounded-full text-[10px]">Đã mua hàng</span></div>
+      <p class="text-[#3A391E] leading-relaxed pt-0.5">${escapeHtml(r.text)}</p>
+      ${r.photo ? `<img src="${r.photo}" alt="Ảnh khách chụp" onerror="this.style.display='none'" class="w-20 h-20 rounded-xl object-cover border border-[#E9E1D2] mt-1.5" />` : ''}
     </div>
   `).join('');
 }
@@ -623,9 +623,9 @@ function getActiveVouchers() {
 
 function renderVoucherChipsHtml() {
   const active = getActiveVouchers();
-  if (!active.length) return '<span class="text-[11px] text-[#6B6B6B]">Hiện chưa có mã khuyến mãi mở.</span>';
+  if (!active.length) return '<span class="text-[11px] text-[#6F6A40]">Hiện chưa có mã khuyến mãi mở.</span>';
   return active.map(v => `
-    <button type="button" onclick="applyVoucherCode('${escapeHtml(v.code)}')" class="text-[10.5px] font-medium px-2.5 py-1 rounded-full bg-[#F5F5F5] text-[#000000] border border-[#E4E4E4] hover:border-[#000000] transition-colors">
+    <button type="button" onclick="applyVoucherCode('${escapeHtml(v.code)}')" class="text-[10.5px] font-medium px-2.5 py-1 rounded-full bg-[#FFE8E7] text-[#3A391E] border border-[#E9E1D2] hover:border-[#B7B15A] transition-colors">
       ${escapeHtml(v.label || v.code)}
     </button>
   `).join('');
@@ -666,7 +666,7 @@ function applyVoucherCode(code) {
     if (el) {
       el.textContent = msg;
       el.classList.remove('hidden');
-      el.className = `text-[11px] font-medium ${isOk ? 'text-[#065F46]' : 'text-[#991B1B]'}`;
+      el.className = `text-[11px] font-medium ${isOk ? 'text-[#464A1B]' : 'text-[#7D2E34]'}`;
     }
   });
 

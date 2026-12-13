@@ -201,16 +201,16 @@ function renderRoleGuardView(mountId, requiredRoles, featureTitle) {
     const needText = requiredRoles.map(r => roleNames[r] || r).join(' hoặc ');
     if (mount) {
       mount.innerHTML = `
-        <div class="max-w-lg mx-auto my-12 border border-[#E4E4E4] rounded-2xl p-8 text-center space-y-4 bg-white">
-          <p class="text-[11px] uppercase tracking-[0.14em] text-[#6B6B6B]">Giới hạn phân quyền</p>
-          <h1 class="text-2xl font-serif text-[#000000]">Tài khoản hiện tại không có quyền vào trang này</h1>
-          <p class="text-xs text-[#555555] leading-relaxed">
+        <div class="max-w-lg mx-auto my-12 border border-[#E9E1D2] rounded-2xl p-8 text-center space-y-4 bg-white">
+          <p class="text-[11px] uppercase tracking-[0.14em] text-[#6F6A40]">Giới hạn phân quyền</p>
+          <h1 class="text-2xl font-serif text-[#3A391E]">Tài khoản hiện tại không có quyền vào trang này</h1>
+          <p class="text-xs text-[#595634] leading-relaxed">
             Bạn đang đăng nhập với vai trò <strong>${escapeHtml(getRoleLabel(user))}</strong> (${escapeHtml(user.email)}).
             Khu vực <strong>${escapeHtml(featureTitle)}</strong> dành riêng cho <strong>${needText}</strong>.
           </p>
           <div class="flex flex-wrap justify-center gap-2.5 pt-2">
-            <a href="${getDefaultHomeForUser(user)}" class="px-5 py-2.5 text-xs uppercase tracking-wider bg-[#000000] text-white rounded-full">Về trang của tôi</a>
-            <button type="button" onclick="logoutUser('login.html?next=${encodeURIComponent(getCurrentPageRelativeUrl())}')" class="no-upper px-5 py-2.5 text-xs font-medium border border-[#E4E4E4] rounded-full hover:border-[#000000]">Đổi tài khoản</button>
+            <a href="${getDefaultHomeForUser(user)}" class="px-5 py-2.5 text-xs uppercase tracking-wider bg-[#EFA0A3] text-[#3B2022] rounded-full">Về trang của tôi</a>
+            <button type="button" onclick="logoutUser('login.html?next=${encodeURIComponent(getCurrentPageRelativeUrl())}')" class="no-upper px-5 py-2.5 text-xs font-medium border border-[#E9E1D2] rounded-full hover:border-[#B7B15A]">Đổi tài khoản</button>
           </div>
         </div>
       `;

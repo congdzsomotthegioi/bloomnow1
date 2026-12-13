@@ -11,23 +11,23 @@
   <script src="assets/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="assets/css/theme.css" />
 </head>
-<body class="bg-[#FFFFFF] text-[#000000]">
+<body class="bg-[#FFFAF4] text-[#3A391E]">
   <div id="app-header"></div>
 
 
   <main class="max-w-7xl mx-auto px-3.5 sm:px-6 space-y-6 page-shell">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
-        <p class="text-[11px] uppercase tracking-[0.14em] text-[#6B6B6B]">Danh mục thời gian thực</p>
-        <h1 class="text-3xl sm:text-4xl font-serif text-[#000000] mt-1">Thực đơn &amp; Mẻ mới gần bạn</h1>
+        <p class="text-[11px] uppercase tracking-[0.14em] text-[#6F6A40]">Danh mục thời gian thực</p>
+        <h1 class="text-3xl sm:text-4xl font-serif text-[#3A391E] mt-1">Thực đơn &amp; Mẻ mới gần bạn</h1>
       </div>
 
       <div id="search" class="relative w-full md:w-96">
-        <svg class="w-4 h-4 text-[#6B6B6B] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 text-[#6F6A40] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/>
         </svg>
-        <input id="exploreSearch" type="text" placeholder="Tìm croissant, tulip, SKU (BN-BK01) hoặc tiệm..." oninput="handleSearch(this.value)" class="w-full pl-10 pr-9 py-2.5 text-xs bg-white border border-[#E4E4E4] rounded-full focus:outline-none focus:border-[#000000]" />
-        <button id="clearSearchBtn" type="button" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#6B6B6B] hover:text-[#000000] p-1">
+        <input id="exploreSearch" type="text" placeholder="Tìm croissant, tulip, SKU (BN-BK01) hoặc tiệm..." oninput="handleSearch(this.value)" class="w-full pl-10 pr-9 py-2.5 text-xs bg-white border border-[#E9E1D2] rounded-full focus:outline-none focus:border-[#B7B15A]" />
+        <button id="clearSearchBtn" type="button" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#6F6A40] hover:text-[#3A391E] p-1">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -36,51 +36,51 @@
     <!-- Category Pills -->
     <div class="space-y-2.5">
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-        <button type="button" onclick="setCategory('all')" data-cat="all" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-[#000000] text-white border border-[#000000]">Tất cả mẻ mới</button>
-        <button type="button" onclick="setCategory('banh-me')" data-cat="banh-me" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-[#333333] border border-[#E4E4E4] hover:border-[#000000]">Bánh ra lò theo mẻ</button>
-        <button type="button" onclick="setCategory('hoa-mini')" data-cat="hoa-mini" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-[#333333] border border-[#E4E4E4] hover:border-[#000000]">Hoa mini để bàn</button>
-        <button type="button" onclick="setCategory('do-uong')" data-cat="do-uong" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-[#333333] border border-[#E4E4E4] hover:border-[#000000]">Đồ uống thủ công</button>
-        <button type="button" onclick="setCategory('banh-kem')" data-cat="banh-kem" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-[#333333] border border-[#E4E4E4] hover:border-[#000000]">Bánh kem thiết kế</button>
-        <button type="button" onclick="setCategory('hoa-nghe-thuat')" data-cat="hoa-nghe-thuat" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-[#333333] border border-[#E4E4E4] hover:border-[#000000]">Hoa nghệ thuật</button>
-        <button type="button" onclick="setCategory('uu-dai')" data-cat="uu-dai" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-[#333333] border border-[#E4E4E4] hover:border-[#000000]">Ưu đãi cuối ngày</button>
+        <button type="button" onclick="setCategory('all')" data-cat="all" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-[#B7B15A] text-[#2F2E14] border border-[#B7B15A]">Tất cả mẻ mới</button>
+        <button type="button" onclick="setCategory('banh-me')" data-cat="banh-me" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-[#4D4A2B] border border-[#E9E1D2] hover:border-[#B7B15A]">Bánh ra lò theo mẻ</button>
+        <button type="button" onclick="setCategory('hoa-mini')" data-cat="hoa-mini" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-[#4D4A2B] border border-[#E9E1D2] hover:border-[#B7B15A]">Hoa mini để bàn</button>
+        <button type="button" onclick="setCategory('do-uong')" data-cat="do-uong" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-[#4D4A2B] border border-[#E9E1D2] hover:border-[#B7B15A]">Đồ uống thủ công</button>
+        <button type="button" onclick="setCategory('banh-kem')" data-cat="banh-kem" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-[#4D4A2B] border border-[#E9E1D2] hover:border-[#B7B15A]">Bánh kem thiết kế</button>
+        <button type="button" onclick="setCategory('hoa-nghe-thuat')" data-cat="hoa-nghe-thuat" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-[#4D4A2B] border border-[#E9E1D2] hover:border-[#B7B15A]">Hoa nghệ thuật</button>
+        <button type="button" onclick="setCategory('uu-dai')" data-cat="uu-dai" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-[#4D4A2B] border border-[#E9E1D2] hover:border-[#B7B15A]">Ưu đãi cuối ngày</button>
       </div>
 
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6B6B6B] shrink-0 mr-1">Theo dịp tặng:</span>
-        <button type="button" onclick="setCategory('occ-partner')" data-cat="occ-partner" class="cat-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-medium bg-white text-[#333333] border border-[#E4E4E4] hover:border-[#000000]">Tặng Người Yêu</button>
-        <button type="button" onclick="setCategory('occ-sinh-nhat')" data-cat="occ-sinh-nhat" class="cat-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-medium bg-white text-[#333333] border border-[#E4E4E4] hover:border-[#000000]">Dịp Sinh Nhật</button>
-        <button type="button" onclick="setCategory('occ-dip-le')" data-cat="occ-dip-le" class="cat-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-medium bg-white text-[#333333] border border-[#E4E4E4] hover:border-[#000000]">Dịp Lễ &amp; Khai Trương</button>
-        <button type="button" onclick="setCategory('occ-ban-be')" data-cat="occ-ban-be" class="cat-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-medium bg-white text-[#333333] border border-[#E4E4E4] hover:border-[#000000]">Bạn Bè &amp; Đồng Nghiệp</button>
-        <button type="button" onclick="setCategory('truot-gia')" data-cat="truot-gia" class="cat-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-medium bg-white text-[#333333] border border-[#E4E4E4] hover:border-[#000000]">Đang trượt giá Live</button>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6F6A40] shrink-0 mr-1">Theo dịp tặng:</span>
+        <button type="button" onclick="setCategory('occ-partner')" data-cat="occ-partner" class="cat-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-medium bg-white text-[#4D4A2B] border border-[#E9E1D2] hover:border-[#B7B15A]">Tặng Người Yêu</button>
+        <button type="button" onclick="setCategory('occ-sinh-nhat')" data-cat="occ-sinh-nhat" class="cat-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-medium bg-white text-[#4D4A2B] border border-[#E9E1D2] hover:border-[#B7B15A]">Dịp Sinh Nhật</button>
+        <button type="button" onclick="setCategory('occ-dip-le')" data-cat="occ-dip-le" class="cat-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-medium bg-white text-[#4D4A2B] border border-[#E9E1D2] hover:border-[#B7B15A]">Dịp Lễ &amp; Khai Trương</button>
+        <button type="button" onclick="setCategory('occ-ban-be')" data-cat="occ-ban-be" class="cat-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-medium bg-white text-[#4D4A2B] border border-[#E9E1D2] hover:border-[#B7B15A]">Bạn Bè &amp; Đồng Nghiệp</button>
+        <button type="button" onclick="setCategory('truot-gia')" data-cat="truot-gia" class="cat-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-medium bg-white text-[#4D4A2B] border border-[#E9E1D2] hover:border-[#B7B15A]">Đang trượt giá Live</button>
       </div>
     </div>
 
     <!-- Filter Dock -->
-    <div class="bg-white border border-[#E4E4E4] rounded-2xl p-4 space-y-3.5">
+    <div class="bg-white border border-[#E9E1D2] rounded-2xl p-4 space-y-3.5">
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6B6B6B] shrink-0 mr-1">Khung giờ:</span>
-        <button type="button" onclick="setSlot('all')" data-slot="all" class="slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#EFEFEF] text-[#000000] border border-[#000000]">Tất cả khung giờ</button>
-        <button type="button" onclick="setSlot('07:30')" data-slot="07:30" class="slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6B6B6B] border border-[#E4E4E4] hover:text-[#000000]">Mẻ sáng 07:30</button>
-        <button type="button" onclick="setSlot('11:30')" data-slot="11:30" class="slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6B6B6B] border border-[#E4E4E4] hover:text-[#000000]">Mẻ trưa 11:30</button>
-        <button type="button" onclick="setSlot('15:30')" data-slot="15:30" class="slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6B6B6B] border border-[#E4E4E4] hover:text-[#000000]">Mẻ chiều 15:30</button>
-        <button type="button" onclick="setSlot('16:00')" data-slot="16:00" class="slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6B6B6B] border border-[#E4E4E4] hover:text-[#000000]">Hoa vừa cắm 16:00</button>
-        <button type="button" onclick="setSlot('eod')" data-slot="eod" class="slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6B6B6B] border border-[#E4E4E4] hover:text-[#000000]">Ưu đãi cuối ngày</button>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6F6A40] shrink-0 mr-1">Khung giờ:</span>
+        <button type="button" onclick="setSlot('all')" data-slot="all" class="slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#EBEBBF] text-[#3A391E] border border-[#B7B15A]">Tất cả khung giờ</button>
+        <button type="button" onclick="setSlot('07:30')" data-slot="07:30" class="slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6F6A40] border border-[#E9E1D2] hover:text-[#3A391E]">Mẻ sáng 07:30</button>
+        <button type="button" onclick="setSlot('11:30')" data-slot="11:30" class="slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6F6A40] border border-[#E9E1D2] hover:text-[#3A391E]">Mẻ trưa 11:30</button>
+        <button type="button" onclick="setSlot('15:30')" data-slot="15:30" class="slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6F6A40] border border-[#E9E1D2] hover:text-[#3A391E]">Mẻ chiều 15:30</button>
+        <button type="button" onclick="setSlot('16:00')" data-slot="16:00" class="slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6F6A40] border border-[#E9E1D2] hover:text-[#3A391E]">Hoa vừa cắm 16:00</button>
+        <button type="button" onclick="setSlot('eod')" data-slot="eod" class="slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6F6A40] border border-[#E9E1D2] hover:text-[#3A391E]">Ưu đãi cuối ngày</button>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#F0F0F0]">
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#F3ECE0]">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="text-[11px] font-medium text-[#6B6B6B]">Bán kính:</span>
-          <div class="inline-flex items-center p-1 border border-[#E4E4E4] rounded-full gap-1">
-            <button type="button" onclick="setRadius(99)" data-rad="99" class="rad-pill px-3 py-1 rounded-full text-xs font-semibold bg-[#000000] text-white">Tất cả</button>
-            <button type="button" onclick="setRadius(1.5)" data-rad="1.5" class="rad-pill px-3 py-1 rounded-full text-xs font-medium text-[#6B6B6B] hover:text-[#000000]">≤ 1.5 km</button>
-            <button type="button" onclick="setRadius(3)" data-rad="3" class="rad-pill px-3 py-1 rounded-full text-xs font-medium text-[#6B6B6B] hover:text-[#000000]">≤ 3 km</button>
-            <button type="button" onclick="setRadius(5)" data-rad="5" class="rad-pill px-3 py-1 rounded-full text-xs font-medium text-[#6B6B6B] hover:text-[#000000]">≤ 5 km</button>
+          <span class="text-[11px] font-medium text-[#6F6A40]">Bán kính:</span>
+          <div class="inline-flex items-center p-1 border border-[#E9E1D2] rounded-full gap-1">
+            <button type="button" onclick="setRadius(99)" data-rad="99" class="rad-pill px-3 py-1 rounded-full text-xs font-semibold bg-[#B7B15A] text-[#2F2E14]">Tất cả</button>
+            <button type="button" onclick="setRadius(1.5)" data-rad="1.5" class="rad-pill px-3 py-1 rounded-full text-xs font-medium text-[#6F6A40] hover:text-[#3A391E]">≤ 1.5 km</button>
+            <button type="button" onclick="setRadius(3)" data-rad="3" class="rad-pill px-3 py-1 rounded-full text-xs font-medium text-[#6F6A40] hover:text-[#3A391E]">≤ 3 km</button>
+            <button type="button" onclick="setRadius(5)" data-rad="5" class="rad-pill px-3 py-1 rounded-full text-xs font-medium text-[#6F6A40] hover:text-[#3A391E]">≤ 5 km</button>
           </div>
         </div>
 
         <div class="flex items-center gap-2 ml-auto">
-          <label for="sortSelect" class="text-[11px] font-medium text-[#6B6B6B]">Sắp xếp:</label>
-          <select id="sortSelect" onchange="renderExploreFeed()" class="text-xs font-semibold bg-white border border-[#E4E4E4] rounded-full px-3.5 py-1.5 focus:outline-none focus:border-[#000000]">
+          <label for="sortSelect" class="text-[11px] font-medium text-[#6F6A40]">Sắp xếp:</label>
+          <select id="sortSelect" onchange="renderExploreFeed()" class="text-xs font-semibold bg-white border border-[#E9E1D2] rounded-full px-3.5 py-1.5 focus:outline-none focus:border-[#B7B15A]">
             <option value="nearest">Gần nhất</option>
             <option value="freshest">Vừa ra lò mới nhất</option>
             <option value="bestselling">Bán chạy nhất</option>
@@ -92,11 +92,11 @@
 
     <!-- Meta + Auto-hide bar -->
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div id="feedCountText" class="text-[#6B6B6B]">Đang tải sản phẩm...</div>
-      <div id="autoHideBar" class="hidden flex items-center gap-2 border border-[#E4E4E4] rounded-full px-3.5 py-1.5 text-[11px] text-[#6B6B6B]">
+      <div id="feedCountText" class="text-[#6F6A40]">Đang tải sản phẩm...</div>
+      <div id="autoHideBar" class="hidden flex items-center gap-2 border border-[#E9E1D2] rounded-full px-3.5 py-1.5 text-[11px] text-[#6F6A40]">
         <span id="autoHideText"></span>
-        <label class="inline-flex items-center gap-1.5 ml-1 pl-2.5 border-l border-[#E4E4E4] font-semibold text-[#000000] cursor-pointer">
-          <input type="checkbox" id="showSoldOutToggle" onchange="toggleShowSoldOut(this.checked)" class="accent-[#000000]" />
+        <label class="inline-flex items-center gap-1.5 ml-1 pl-2.5 border-l border-[#E9E1D2] font-semibold text-[#3A391E] cursor-pointer">
+          <input type="checkbox" id="showSoldOutToggle" onchange="toggleShowSoldOut(this.checked)" class="accent-[#B7B15A]" />
           <span>Xem đã hết</span>
         </label>
       </div>

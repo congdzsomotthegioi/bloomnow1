@@ -11,41 +11,41 @@
   <script src="assets/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="assets/css/theme.css" />
 </head>
-<body class="bg-[#FFFFFF] text-[#000000]">
+<body class="bg-[#FFFAF4] text-[#3A391E]">
   <div id="app-header"></div>
 
 
   <main id="adminPageRoot" class="max-w-7xl mx-auto px-3.5 sm:px-6 page-shell"></main>
 
   <!-- Admin Edit Price & Stock Modal -->
-  <div id="adminPriceModal" class="hidden fixed inset-0 z-50 bg-[#000000]/55 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full border border-[#E4E4E4] shadow-float overflow-hidden modal-panel">
-      <div class="px-6 py-4 border-b border-[#E4E4E4] flex items-center justify-between">
-        <h3 class="text-xl font-serif text-[#000000]">Điều chỉnh giá &amp; tồn kho</h3>
-        <button type="button" onclick="closeAdminPriceModal()" class="w-8 h-8 flex items-center justify-center rounded-full border border-[#E4E4E4] text-[#6B6B6B] hover:text-[#000000]">
+  <div id="adminPriceModal" class="hidden fixed inset-0 z-50 bg-[#3A391E]/42 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full border border-[#E9E1D2] shadow-float overflow-hidden modal-panel">
+      <div class="px-6 py-4 border-b border-[#E9E1D2] flex items-center justify-between">
+        <h3 class="text-xl font-serif text-[#3A391E]">Điều chỉnh giá &amp; tồn kho</h3>
+        <button type="button" onclick="closeAdminPriceModal()" class="w-8 h-8 flex items-center justify-center rounded-full border border-[#E9E1D2] text-[#6F6A40] hover:text-[#3A391E]">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
         </button>
       </div>
       <form onsubmit="saveAdminPriceEdit(event)" class="p-6 space-y-4 text-xs">
-        <div id="apProdName" class="font-semibold text-[#000000] bg-[#FAFAFA] border border-[#E4E4E4] rounded-xl px-3.5 py-2.5"></div>
+        <div id="apProdName" class="font-semibold text-[#3A391E] bg-[#FFF6F2] border border-[#E9E1D2] rounded-xl px-3.5 py-2.5"></div>
         <div>
-          <label class="block text-[11px] text-[#6B6B6B] mb-1">Giá niêm yết mới (VNĐ) *</label>
+          <label class="block text-[11px] text-[#6F6A40] mb-1">Giá niêm yết mới (VNĐ) *</label>
           <input id="apPrice" type="number" min="10000" step="1000" required class="bn-input font-mono" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] text-[#6B6B6B] mb-1">Giá Sàn Mù (%)</label>
+            <label class="block text-[11px] text-[#6F6A40] mb-1">Giá Sàn Mù (%)</label>
             <input id="apFloorPct" type="number" min="40" max="95" required class="bn-input font-mono" />
           </div>
           <div>
-            <label class="block text-[11px] text-[#6B6B6B] mb-1">Tồn kho</label>
+            <label class="block text-[11px] text-[#6F6A40] mb-1">Tồn kho</label>
             <input id="apStock" type="number" min="0" required class="bn-input font-mono" />
           </div>
         </div>
-        <p class="text-[11px] text-[#6B6B6B]">Sản phẩm sẽ gắn nhãn ghi nhận thời điểm Admin cập nhật giá.</p>
+        <p class="text-[11px] text-[#6F6A40]">Sản phẩm sẽ gắn nhãn ghi nhận thời điểm Admin cập nhật giá.</p>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeAdminPriceModal()" class="no-upper px-4 py-2 border border-[#E4E4E4] rounded-full">Hủy</button>
-          <button type="submit" class="px-5 py-2 bg-[#000000] text-white rounded-full font-medium">Cập nhật</button>
+          <button type="button" onclick="closeAdminPriceModal()" class="no-upper px-4 py-2 border border-[#E9E1D2] rounded-full">Hủy</button>
+          <button type="submit" class="px-5 py-2 bg-[#EFA0A3] text-[#3B2022] rounded-full font-semibold">Cập nhật</button>
         </div>
       </form>
     </div>

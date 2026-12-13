@@ -67,18 +67,18 @@ function renderAdminPage() {
       <div class="space-y-1">
         <div class="flex items-center gap-2">
           <span class="bn-badge bn-badge-dark">Admin Portal</span>
-          <span class="text-xs text-[#6B6B6B]">Chủ sở hữu sàn BloomNow</span>
+          <span class="text-xs text-[#6F6A40]">Chủ sở hữu sàn BloomNow</span>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-serif text-[#000000]">Quản trị hệ thống</h1>
-        <p class="text-xs text-[#6B6B6B]">Xin chào ${escapeHtml(user.name)} (${escapeHtml(user.email)})</p>
+        <h1 class="text-3xl sm:text-4xl font-serif text-[#3A391E]">Quản trị hệ thống</h1>
+        <p class="text-xs text-[#6F6A40]">Xin chào ${escapeHtml(user.name)} (${escapeHtml(user.email)})</p>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" onclick="resetDemoData()" class="no-upper px-4 py-2 text-xs font-medium border border-[#E4E4E4] hover:border-[#000000] rounded-full">Reset dữ liệu mẫu</button>
-        <button type="button" onclick="logoutUser('index.html')" class="no-upper px-4 py-2 text-xs font-medium text-[#991B1B] border border-[#FECACA] hover:bg-[#FEF2F2] rounded-full">Đăng xuất</button>
+        <button type="button" onclick="resetDemoData()" class="no-upper px-4 py-2 text-xs font-medium border border-[#E9E1D2] hover:border-[#B7B15A] rounded-full">Reset dữ liệu mẫu</button>
+        <button type="button" onclick="logoutUser('index.html')" class="no-upper px-4 py-2 text-xs font-medium text-[#7D2E34] border border-[#EFA0A3] hover:bg-[#FFE8E7] rounded-full">Đăng xuất</button>
       </div>
     </div>
 
-    <div class="flex gap-5 border-b border-[#E4E4E4] overflow-x-auto no-scrollbar mb-6">
+    <div class="flex gap-5 border-b border-[#E9E1D2] overflow-x-auto no-scrollbar mb-6">
       <button type="button" onclick="switchAdminTab('overview')" class="bn-tab-btn ${activeAdminTab === 'overview' ? 'active' : ''}">Tổng quan &amp; Lợi nhuận</button>
       <button type="button" onclick="switchAdminTab('approvals')" class="bn-tab-btn ${activeAdminTab === 'approvals' ? 'active' : ''}">
         <span>Duyệt đối tác &amp; B2B</span>
@@ -118,29 +118,29 @@ function buildAdminOverviewHtml(m) {
   return `
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-7">
       <div class="bn-kpi">
-        <div class="text-[11px] uppercase tracking-wider text-[#6B6B6B]">Tổng GMV toàn sàn</div>
+        <div class="text-[11px] uppercase tracking-wider text-[#6F6A40]">Tổng GMV toàn sàn</div>
         <div class="text-2xl font-serif mt-1 tabular-nums">${formatVND(m.gmv)}</div>
-        <div class="text-[11px] text-[#6B6B6B] mt-1">${state.orders.length} đơn hàng đã ghi nhận</div>
+        <div class="text-[11px] text-[#6F6A40] mt-1">${state.orders.length} đơn hàng đã ghi nhận</div>
       </div>
       <div class="bn-kpi">
-        <div class="text-[11px] uppercase tracking-wider text-[#6B6B6B]">Sản lượng đã bán</div>
+        <div class="text-[11px] uppercase tracking-wider text-[#6F6A40]">Sản lượng đã bán</div>
         <div class="text-2xl font-serif mt-1 tabular-nums">${m.totalUnits} món</div>
-        <div class="text-[11px] text-[#6B6B6B] mt-1 tabular-nums">Lũy kế danh mục: ${m.historicalUnits} lượt</div>
+        <div class="text-[11px] text-[#6F6A40] mt-1 tabular-nums">Lũy kế danh mục: ${m.historicalUnits} lượt</div>
       </div>
       <div class="bn-kpi">
-        <div class="text-[11px] uppercase tracking-wider text-[#6B6B6B]">Doanh thu sàn</div>
+        <div class="text-[11px] uppercase tracking-wider text-[#6F6A40]">Doanh thu sàn</div>
         <div class="text-2xl font-serif mt-1 tabular-nums">${formatVND(m.platformRevenue)}</div>
-        <div class="text-[11px] text-[#6B6B6B] mt-1 tabular-nums">Hoa hồng ${formatVND(m.totalCommission)} + Phí DV ${formatVND(m.totalServiceFee)}</div>
+        <div class="text-[11px] text-[#6F6A40] mt-1 tabular-nums">Hoa hồng ${formatVND(m.totalCommission)} + Phí DV ${formatVND(m.totalServiceFee)}</div>
       </div>
-      <div class="bn-kpi bg-[#FAFAFA]">
-        <div class="text-[11px] uppercase tracking-wider text-[#6B6B6B]">Lợi nhuận gộp sau trợ giá</div>
-        <div class="text-2xl font-serif mt-1 tabular-nums ${m.platformNet >= 0 ? 'text-[#065F46]' : 'text-[#991B1B]'}">${formatVND(m.platformNet)}</div>
-        <div class="text-[11px] text-[#6B6B6B] mt-1 tabular-nums">Đã trừ voucher: -${formatVND(m.totalDiscount)}</div>
+      <div class="bn-kpi bg-[#FFF6F2]">
+        <div class="text-[11px] uppercase tracking-wider text-[#6F6A40]">Lợi nhuận gộp sau trợ giá</div>
+        <div class="text-2xl font-serif mt-1 tabular-nums ${m.platformNet >= 0 ? 'text-[#464A1B]' : 'text-[#7D2E34]'}">${formatVND(m.platformNet)}</div>
+        <div class="text-[11px] text-[#6F6A40] mt-1 tabular-nums">Đã trừ voucher: -${formatVND(m.totalDiscount)}</div>
       </div>
     </div>
 
     <div class="space-y-3">
-      <h2 class="text-xl font-serif text-[#000000]">Hiệu suất &amp; Mức phí sàn theo cửa hàng</h2>
+      <h2 class="text-xl font-serif text-[#3A391E]">Hiệu suất &amp; Mức phí sàn theo cửa hàng</h2>
       <div class="bn-table-wrap">
         <table class="bn-table min-w-[780px]">
           <thead>
@@ -159,19 +159,19 @@ function buildAdminOverviewHtml(m) {
               <tr>
                 <td>
                   <div class="flex items-center gap-2.5">
-                    <img src="${r.shop.avatar}" alt="${escapeHtml(r.shop.name)}" class="w-9 h-9 rounded-lg object-cover border border-[#E4E4E4]" />
+                    <img src="${r.shop.avatar}" alt="${escapeHtml(r.shop.name)}" class="w-9 h-9 rounded-lg object-cover border border-[#E9E1D2]" />
                     <div>
                       <a href="store.html?id=${encodeURIComponent(r.shop.id)}" class="font-semibold hover:underline">${escapeHtml(r.shop.name)}</a>
-                      <div class="text-[11px] text-[#6B6B6B]">${escapeHtml(r.shop.tier)}</div>
+                      <div class="text-[11px] text-[#6F6A40]">${escapeHtml(r.shop.tier)}</div>
                     </div>
                   </div>
                 </td>
                 <td class="tabular-nums">${r.prodCnt}</td>
                 <td class="tabular-nums">${r.units}</td>
                 <td class="tabular-nums font-medium">${formatVND(r.gmv)}</td>
-                <td class="tabular-nums font-semibold text-[#065F46]">${formatVND(r.comm)}</td>
+                <td class="tabular-nums font-semibold text-[#464A1B]">${formatVND(r.comm)}</td>
                 <td>
-                  <select onchange="adminUpdateShopFee('${r.shop.id}', Number(this.value))" class="px-2.5 py-1 text-xs border border-[#E4E4E4] rounded-lg bg-white">
+                  <select onchange="adminUpdateShopFee('${r.shop.id}', Number(this.value))" class="px-2.5 py-1 text-xs border border-[#E9E1D2] rounded-lg bg-white">
                     <option value="12" ${r.shop.commissionRate === 12 ? 'selected' : ''}>12% (Khởi hành)</option>
                     <option value="8.5" ${r.shop.commissionRate === 8.5 ? 'selected' : ''}>8.5% (Đồng hành)</option>
                     <option value="5.5" ${r.shop.commissionRate === 5.5 ? 'selected' : ''}>5.5% (Chiến lược)</option>
@@ -202,41 +202,41 @@ function buildAdminApprovalsHtml() {
       <section class="space-y-3">
         <h2 class="text-xl font-serif">Hồ sơ đăng ký cửa hàng mới (${pendingApps.length} chờ duyệt)</h2>
         ${pendingApps.length ? pendingApps.map(a => `
-          <div class="border border-[#E4E4E4] rounded-2xl p-5 bg-white space-y-3">
+          <div class="border border-[#E9E1D2] rounded-2xl p-5 bg-white space-y-3">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="bn-badge bn-badge-warn">Chờ duyệt</span>
-                  <span class="font-mono text-[11px] text-[#6B6B6B]">${escapeHtml(a.id)} • ${escapeHtml(a.submittedAt)}</span>
+                  <span class="font-mono text-[11px] text-[#6F6A40]">${escapeHtml(a.id)} • ${escapeHtml(a.submittedAt)}</span>
                 </div>
-                <h3 class="text-xl font-serif text-[#000000]">${escapeHtml(a.shopName)}</h3>
-                <div class="text-[#555555]">Chủ tiệm: <strong>${escapeHtml(a.ownerName)}</strong> • SĐT: ${escapeHtml(a.phone)} • Email đăng nhập: <span class="font-mono">${escapeHtml(a.email)}</span></div>
-                <div class="text-[#6B6B6B]">Địa chỉ: ${escapeHtml(a.address)} (${DISTRICTS[a.district]?.name || a.district}) • Giờ mở cửa: ${escapeHtml(a.hours)}</div>
-                <p class="text-[#333333] pt-1">${escapeHtml(a.desc)}</p>
+                <h3 class="text-xl font-serif text-[#3A391E]">${escapeHtml(a.shopName)}</h3>
+                <div class="text-[#595634]">Chủ tiệm: <strong>${escapeHtml(a.ownerName)}</strong> • SĐT: ${escapeHtml(a.phone)} • Email đăng nhập: <span class="font-mono">${escapeHtml(a.email)}</span></div>
+                <div class="text-[#6F6A40]">Địa chỉ: ${escapeHtml(a.address)} (${DISTRICTS[a.district]?.name || a.district}) • Giờ mở cửa: ${escapeHtml(a.hours)}</div>
+                <p class="text-[#4D4A2B] pt-1">${escapeHtml(a.desc)}</p>
               </div>
               <div class="flex flex-col sm:items-end gap-2 shrink-0">
                 <div class="flex items-center gap-2">
-                  <label class="text-[11px] text-[#6B6B6B]">Phí sàn khởi điểm:</label>
-                  <select id="fee-${a.id}" class="px-2.5 py-1.5 border border-[#E4E4E4] rounded-lg bg-white text-xs font-medium">
+                  <label class="text-[11px] text-[#6F6A40]">Phí sàn khởi điểm:</label>
+                  <select id="fee-${a.id}" class="px-2.5 py-1.5 border border-[#E9E1D2] rounded-lg bg-white text-xs font-medium">
                     <option value="12">12% (Khởi hành)</option>
                     <option value="8.5">8.5% (Đồng hành)</option>
                     <option value="5.5">5.5% (Chiến lược)</option>
                   </select>
                 </div>
                 <div class="flex gap-2">
-                  <button type="button" onclick="adminRejectPartnerApp('${a.id}')" class="no-upper px-4 py-2 border border-[#FECACA] text-[#991B1B] hover:bg-[#FEF2F2] rounded-full font-medium">Từ chối</button>
-                  <button type="button" onclick="adminApprovePartnerApp('${a.id}')" class="px-4 py-2 bg-[#000000] text-white hover:bg-[#333333] rounded-full font-medium">Duyệt &amp; cấp tài khoản</button>
+                  <button type="button" onclick="adminRejectPartnerApp('${a.id}')" class="no-upper px-4 py-2 border border-[#EFA0A3] text-[#7D2E34] hover:bg-[#FFE8E7] rounded-full font-medium">Từ chối</button>
+                  <button type="button" onclick="adminApprovePartnerApp('${a.id}')" class="px-4 py-2 bg-[#EFA0A3] text-[#3B2022] hover:bg-[#E38B8F] rounded-full font-semibold">Duyệt &amp; cấp tài khoản</button>
                 </div>
               </div>
             </div>
           </div>
-        `).join('') : '<div class="border border-[#E4E4E4] rounded-2xl p-6 text-[#6B6B6B] bg-[#FAFAFA]">Không có hồ sơ cửa hàng mới nào đang chờ duyệt.</div>'}
+        `).join('') : '<div class="border border-[#E9E1D2] rounded-2xl p-6 text-[#6F6A40] bg-[#FFF6F2]">Không có hồ sơ cửa hàng mới nào đang chờ duyệt.</div>'}
 
         ${resolvedApps.length ? `
           <div class="pt-2 space-y-2">
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#6B6B6B]">Lịch sử xét duyệt tiệm</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#6F6A40]">Lịch sử xét duyệt tiệm</div>
             ${resolvedApps.map(a => `
-              <div class="border border-[#E4E4E4] rounded-xl px-4 py-3 bg-white flex flex-wrap items-center justify-between gap-2">
+              <div class="border border-[#E9E1D2] rounded-xl px-4 py-3 bg-white flex flex-wrap items-center justify-between gap-2">
                 <div><strong>${escapeHtml(a.shopName)}</strong> (${escapeHtml(a.email)}) ${a.rejectReason ? `• Lý do: ${escapeHtml(a.rejectReason)}` : ''}</div>
                 <span class="bn-badge ${a.status === 'approved' ? 'bn-badge-ok' : 'bn-badge-danger'}">${a.status === 'approved' ? 'Đã duyệt' : 'Đã từ chối'}</span>
               </div>
@@ -245,25 +245,25 @@ function buildAdminApprovalsHtml() {
         ` : ''}
       </section>
 
-      <section class="space-y-3 pt-4 border-t border-[#E4E4E4]">
+      <section class="space-y-3 pt-4 border-t border-[#E9E1D2]">
         <h2 class="text-xl font-serif">Yêu cầu xác thực Doanh nghiệp B2B (${pendingB2b.length} chờ duyệt)</h2>
         ${pendingB2b.length ? pendingB2b.map(u => {
           const info = u.b2bInfo || {};
           return `
-            <div class="border border-[#E4E4E4] rounded-2xl p-5 bg-white flex flex-wrap items-center justify-between gap-4">
+            <div class="border border-[#E9E1D2] rounded-2xl p-5 bg-white flex flex-wrap items-center justify-between gap-4">
               <div class="space-y-1">
                 <span class="bn-badge bn-badge-warn">Chờ xác thực MST</span>
-                <div class="text-lg font-serif text-[#000000] mt-1">${escapeHtml(info.companyName)}</div>
-                <div class="text-[#555555]">MST: <strong class="font-mono">${escapeHtml(info.taxCode)}</strong> • Email VAT: ${escapeHtml(info.invoiceEmail)} • ${escapeHtml(info.certType)}</div>
-                <div class="text-[#6B6B6B]">Người đại diện đặt hàng: ${escapeHtml(u.name)} (${escapeHtml(u.email)})</div>
+                <div class="text-lg font-serif text-[#3A391E] mt-1">${escapeHtml(info.companyName)}</div>
+                <div class="text-[#595634]">MST: <strong class="font-mono">${escapeHtml(info.taxCode)}</strong> • Email VAT: ${escapeHtml(info.invoiceEmail)} • ${escapeHtml(info.certType)}</div>
+                <div class="text-[#6F6A40]">Người đại diện đặt hàng: ${escapeHtml(u.name)} (${escapeHtml(u.email)})</div>
               </div>
               <div class="flex gap-2 shrink-0">
-                <button type="button" onclick="adminRejectB2b('${u.id}')" class="no-upper px-4 py-2 border border-[#FECACA] text-[#991B1B] hover:bg-[#FEF2F2] rounded-full font-medium">Từ chối</button>
-                <button type="button" onclick="adminApproveB2b('${u.id}')" class="px-4 py-2 bg-[#000000] text-white hover:bg-[#333333] rounded-full font-medium">Duyệt B2B</button>
+                <button type="button" onclick="adminRejectB2b('${u.id}')" class="no-upper px-4 py-2 border border-[#EFA0A3] text-[#7D2E34] hover:bg-[#FFE8E7] rounded-full font-medium">Từ chối</button>
+                <button type="button" onclick="adminApproveB2b('${u.id}')" class="px-4 py-2 bg-[#EFA0A3] text-[#3B2022] hover:bg-[#E38B8F] rounded-full font-semibold">Duyệt B2B</button>
               </div>
             </div>
           `;
-        }).join('') : '<div class="border border-[#E4E4E4] rounded-2xl p-6 text-[#6B6B6B] bg-[#FAFAFA]">Không có yêu cầu B2B nào đang chờ duyệt.</div>'}
+        }).join('') : '<div class="border border-[#E9E1D2] rounded-2xl p-6 text-[#6F6A40] bg-[#FFF6F2]">Không có yêu cầu B2B nào đang chờ duyệt.</div>'}
       </section>
     </div>
   `;
@@ -287,22 +287,22 @@ function buildAdminProductsHtml() {
   return `
     <div class="space-y-6 text-xs">
       ${pending.length ? `
-        <div class="bg-[#FEF3C7]/45 border border-[#FDE68A] rounded-2xl p-4 space-y-3">
-          <div class="font-semibold text-[#92400E]">Hàng chờ duyệt sản phẩm mới (${pending.length})</div>
+        <div class="bg-[#EBEBBF]/55 border border-[#B7B15A] rounded-2xl p-4 space-y-3">
+          <div class="font-semibold text-[#444116]">Hàng chờ duyệt sản phẩm mới (${pending.length})</div>
           <div class="space-y-2.5">
             ${pending.map(p => `
-              <div class="bg-white border border-[#E4E4E4] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div class="bg-white border border-[#E9E1D2] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
-                  <img src="${p.images[0]}" alt="${escapeHtml(p.name)}" class="w-14 h-14 rounded-lg object-cover border border-[#E4E4E4] shrink-0" />
+                  <img src="${p.images[0]}" alt="${escapeHtml(p.name)}" class="w-14 h-14 rounded-lg object-cover border border-[#E9E1D2] shrink-0" />
                   <div class="min-w-0">
                     <a href="product.html?id=${encodeURIComponent(p.id)}" class="font-semibold text-sm hover:underline">${escapeHtml(p.name)}</a>
-                    <div class="text-[11px] text-[#6B6B6B]">${escapeHtml(getShop(p.shopId).name)} • SKU: <span class="font-mono">${escapeHtml(p.sku)}</span> • Giá bán: <strong class="text-[#000000]">${formatVND(p.price)}</strong> • Sàn mù: ${p.ticker ? formatVND(p.ticker.blindFloorPrice) : '-'}</div>
+                    <div class="text-[11px] text-[#6F6A40]">${escapeHtml(getShop(p.shopId).name)} • SKU: <span class="font-mono">${escapeHtml(p.sku)}</span> • Giá bán: <strong class="text-[#3A391E]">${formatVND(p.price)}</strong> • Sàn mù: ${p.ticker ? formatVND(p.ticker.blindFloorPrice) : '-'}</div>
                   </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                  <a href="product.html?id=${encodeURIComponent(p.id)}" class="px-3 py-1.5 border border-[#E4E4E4] rounded-full hover:border-[#000000]">Xem trước</a>
-                  <button type="button" onclick="adminRejectProduct('${p.id}')" class="no-upper px-3.5 py-1.5 border border-[#FECACA] text-[#991B1B] hover:bg-[#FEF2F2] rounded-full font-medium">Từ chối</button>
-                  <button type="button" onclick="adminApproveProduct('${p.id}')" class="px-4 py-1.5 bg-[#000000] text-white hover:bg-[#333333] rounded-full font-medium">Duyệt đăng bán</button>
+                  <a href="product.html?id=${encodeURIComponent(p.id)}" class="px-3 py-1.5 border border-[#E9E1D2] rounded-full hover:border-[#B7B15A]">Xem trước</a>
+                  <button type="button" onclick="adminRejectProduct('${p.id}')" class="no-upper px-3.5 py-1.5 border border-[#EFA0A3] text-[#7D2E34] hover:bg-[#FFE8E7] rounded-full font-medium">Từ chối</button>
+                  <button type="button" onclick="adminApproveProduct('${p.id}')" class="px-4 py-1.5 bg-[#EFA0A3] text-[#3B2022] hover:bg-[#E38B8F] rounded-full font-semibold">Duyệt đăng bán</button>
                 </div>
               </div>
             `).join('')}
@@ -319,7 +319,7 @@ function buildAdminProductsHtml() {
             ['hidden', 'Tạm ẩn'],
             ['rejected', 'Từ chối']
           ].map(([k, lbl]) => `
-            <button type="button" onclick="adminProdFilter='${k}'; renderAdminPage();" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full border ${adminProdFilter === k ? 'bg-[#000000] text-white border-[#000000] font-semibold' : 'bg-white text-[#555555] border-[#E4E4E4]'}">${lbl}</button>
+            <button type="button" onclick="adminProdFilter='${k}'; renderAdminPage();" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full border ${adminProdFilter === k ? 'bg-[#B7B15A] text-[#2F2E14] border-[#B7B15A] font-semibold' : 'bg-white text-[#595634] border-[#E9E1D2]'}">${lbl}</button>
           `).join('')}
         </div>
         <input type="text" value="${escapeHtml(adminProdSearch)}" id="adminProdSearchInput" oninput="handleAdminProdSearch(this.value)" placeholder="Tìm tên, SKU hoặc cửa hàng..." class="bn-input sm:w-72 py-2 rounded-full" />
@@ -343,18 +343,18 @@ function buildAdminProductsHtml() {
               <tr>
                 <td>
                   <a href="product.html?id=${encodeURIComponent(p.id)}" class="font-semibold hover:underline line-clamp-2 max-w-xs">${escapeHtml(p.name)}</a>
-                  <div class="text-[10.5px] font-mono text-[#6B6B6B]">${escapeHtml(p.sku)} ${p.lastEditedByAdminAt ? `• Đã sửa ${p.lastEditedByAdminAt}` : ''}</div>
+                  <div class="text-[10.5px] font-mono text-[#6F6A40]">${escapeHtml(p.sku)} ${p.lastEditedByAdminAt ? `• Đã sửa ${p.lastEditedByAdminAt}` : ''}</div>
                 </td>
                 <td class="whitespace-nowrap">${escapeHtml(getShop(p.shopId).name)}</td>
                 <td class="tabular-nums whitespace-nowrap font-semibold">${formatVND(p.price)}</td>
-                <td class="tabular-nums whitespace-nowrap text-[#6B6B6B]">${p.ticker ? formatVND(p.ticker.blindFloorPrice) : '-'}</td>
+                <td class="tabular-nums whitespace-nowrap text-[#6F6A40]">${p.ticker ? formatVND(p.ticker.blindFloorPrice) : '-'}</td>
                 <td class="tabular-nums whitespace-nowrap">${p.stock} / ${p.soldTotal}</td>
                 <td>${getApprovalBadgeHtml(p)}</td>
                 <td class="text-right whitespace-nowrap space-x-1.5">
-                  <button type="button" onclick="openAdminPriceModal('${p.id}')" class="px-2.5 py-1 border border-[#E4E4E4] hover:border-[#000000] rounded-full text-[11px]">Sửa giá</button>
+                  <button type="button" onclick="openAdminPriceModal('${p.id}')" class="px-2.5 py-1 border border-[#E9E1D2] hover:border-[#B7B15A] rounded-full text-[11px]">Sửa giá</button>
                   ${p.approvalStatus === 'pending'
-                    ? `<button type="button" onclick="adminApproveProduct('${p.id}')" class="no-upper px-2.5 py-1 bg-[#000000] text-white rounded-full text-[11px]">Duyệt</button>`
-                    : `<button type="button" onclick="adminToggleProductHidden('${p.id}')" class="px-2.5 py-1 border border-[#E4E4E4] hover:border-[#000000] rounded-full text-[11px]">${p.isHidden ? 'Hiện' : 'Ẩn'}</button>`}
+                    ? `<button type="button" onclick="adminApproveProduct('${p.id}')" class="no-upper px-2.5 py-1 bg-[#EFA0A3] text-[#3B2022] rounded-full text-[11px]">Duyệt</button>`
+                    : `<button type="button" onclick="adminToggleProductHidden('${p.id}')" class="px-2.5 py-1 border border-[#E9E1D2] hover:border-[#B7B15A] rounded-full text-[11px]">${p.isHidden ? 'Hiện' : 'Ẩn'}</button>`}
                 </td>
               </tr>
             `).join('')}
@@ -370,28 +370,28 @@ function buildAdminPricingHtml() {
   return `
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 text-xs">
       <!-- Dynamic Pricing Formula -->
-      <form onsubmit="saveAdminPricingConfig(event)" class="lg:col-span-6 border border-[#E4E4E4] rounded-2xl p-6 bg-white space-y-5">
+      <form onsubmit="saveAdminPricingConfig(event)" class="lg:col-span-6 border border-[#E9E1D2] rounded-2xl p-6 bg-white space-y-5">
         <div>
-          <h2 class="text-xl font-serif text-[#000000]">Công thức Sàn Trượt Giá Nhiệt Độ</h2>
-          <p class="text-[#6B6B6B] mt-1">Thay đổi tại đây áp dụng trực tiếp cho bộ đếm giá trên toàn bộ trang chủ, thực đơn và Sàn Trượt Giá Live.</p>
+          <h2 class="text-xl font-serif text-[#3A391E]">Công thức Sàn Trượt Giá Nhiệt Độ</h2>
+          <p class="text-[#6F6A40] mt-1">Thay đổi tại đây áp dụng trực tiếp cho bộ đếm giá trên toàn bộ trang chủ, thực đơn và Sàn Trượt Giá Live.</p>
         </div>
 
         ${['heat', 'chilled', 'floral'].map(key => {
           const c = cfg.curves[key];
           return `
-            <div class="p-4 rounded-xl bg-[#FAFAFA] border border-[#E4E4E4] space-y-2.5">
-              <div class="font-semibold text-[#000000]">${escapeHtml(c.label)} (${key})</div>
+            <div class="p-4 rounded-xl bg-[#FFF6F2] border border-[#E9E1D2] space-y-2.5">
+              <div class="font-semibold text-[#3A391E]">${escapeHtml(c.label)} (${key})</div>
               <div class="grid grid-cols-3 gap-2.5">
                 <div>
-                  <label class="block text-[10.5px] text-[#6B6B6B] mb-1">Chu kỳ (phút)</label>
+                  <label class="block text-[10.5px] text-[#6F6A40] mb-1">Chu kỳ (phút)</label>
                   <input id="cfg-${key}-min" type="number" min="1" max="180" required value="${c.intervalMin}" class="bn-input py-1.5 font-mono" />
                 </div>
                 <div>
-                  <label class="block text-[10.5px] text-[#6B6B6B] mb-1">Giảm mỗi nhịp (%)</label>
+                  <label class="block text-[10.5px] text-[#6F6A40] mb-1">Giảm mỗi nhịp (%)</label>
                   <input id="cfg-${key}-pct" type="number" min="1" max="20" step="0.5" required value="${c.stepPct}" class="bn-input py-1.5 font-mono" />
                 </div>
                 <div>
-                  <label class="block text-[10.5px] text-[#6B6B6B] mb-1">Sàn mù mặc định (%)</label>
+                  <label class="block text-[10.5px] text-[#6F6A40] mb-1">Sàn mù mặc định (%)</label>
                   <input id="cfg-${key}-floor" type="number" min="40" max="95" required value="${c.defaultFloorPct}" class="bn-input py-1.5 font-mono" />
                 </div>
               </div>
@@ -401,31 +401,31 @@ function buildAdminPricingHtml() {
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label class="block text-[11px] text-[#6B6B6B] mb-1">Đóng băng Phanh Bật Giá (phút)</label>
+            <label class="block text-[11px] text-[#6F6A40] mb-1">Đóng băng Phanh Bật Giá (phút)</label>
             <input id="cfg-freeze" type="number" min="1" max="120" required value="${cfg.reboundFreezeMin}" class="bn-input font-mono" />
           </div>
           <div>
-            <label class="block text-[11px] text-[#6B6B6B] mb-1">Phí dịch vụ nền tảng / đơn (VNĐ)</label>
+            <label class="block text-[11px] text-[#6F6A40] mb-1">Phí dịch vụ nền tảng / đơn (VNĐ)</label>
             <input id="cfg-service-fee" type="number" min="0" step="1000" required value="${cfg.platformServiceFee}" class="bn-input font-mono" />
           </div>
         </div>
 
-        <button type="submit" class="px-6 py-2.5 text-xs font-medium text-white bg-[#000000] hover:bg-[#333333] rounded-full">
+        <button type="submit" class="px-6 py-2.5 text-xs font-semibold text-[#3B2022] bg-[#EFA0A3] hover:bg-[#E38B8F] rounded-full">
           Lưu &amp; áp dụng toàn sàn
         </button>
       </form>
 
       <!-- Vouchers Management -->
       <div class="lg:col-span-6 space-y-5">
-        <form onsubmit="adminAddVoucher(event)" class="border border-[#E4E4E4] rounded-2xl p-6 bg-white space-y-3.5">
-          <h2 class="text-xl font-serif text-[#000000]">Tạo mã giảm giá (Voucher) mới</h2>
+        <form onsubmit="adminAddVoucher(event)" class="border border-[#E9E1D2] rounded-2xl p-6 bg-white space-y-3.5">
+          <h2 class="text-xl font-serif text-[#3A391E]">Tạo mã giảm giá (Voucher) mới</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] text-[#6B6B6B] mb-1">Mã code *</label>
+              <label class="block text-[11px] text-[#6F6A40] mb-1">Mã code *</label>
               <input id="vcCode" type="text" required placeholder="VD: NOEL25" class="bn-input font-mono uppercase" />
             </div>
             <div>
-              <label class="block text-[11px] text-[#6B6B6B] mb-1">Loại ưu đãi</label>
+              <label class="block text-[11px] text-[#6F6A40] mb-1">Loại ưu đãi</label>
               <select id="vcType" class="bn-input">
                 <option value="percent">Giảm theo % giá trị</option>
                 <option value="flat">Giảm tiền mặt (VNĐ)</option>
@@ -433,38 +433,38 @@ function buildAdminPricingHtml() {
               </select>
             </div>
             <div>
-              <label class="block text-[11px] text-[#6B6B6B] mb-1">Giá trị (% hoặc VNĐ) *</label>
+              <label class="block text-[11px] text-[#6F6A40] mb-1">Giá trị (% hoặc VNĐ) *</label>
               <input id="vcVal" type="number" min="1" required value="15" class="bn-input font-mono" />
             </div>
             <div>
-              <label class="block text-[11px] text-[#6B6B6B] mb-1">Giảm tối đa (VNĐ) *</label>
+              <label class="block text-[11px] text-[#6F6A40] mb-1">Giảm tối đa (VNĐ) *</label>
               <input id="vcMax" type="number" min="1000" step="1000" required value="40000" class="bn-input font-mono" />
             </div>
             <div>
-              <label class="block text-[11px] text-[#6B6B6B] mb-1">Đơn tối thiểu (VNĐ)</label>
+              <label class="block text-[11px] text-[#6F6A40] mb-1">Đơn tối thiểu (VNĐ)</label>
               <input id="vcMin" type="number" min="0" step="10000" value="100000" class="bn-input font-mono" />
             </div>
             <div>
-              <label class="block text-[11px] text-[#6B6B6B] mb-1">Mô tả ngắn</label>
+              <label class="block text-[11px] text-[#6F6A40] mb-1">Mô tả ngắn</label>
               <input id="vcDesc" type="text" placeholder="Giảm 15% mừng Giáng Sinh" class="bn-input" />
             </div>
           </div>
-          <button type="submit" class="px-5 py-2.5 text-xs font-medium text-white bg-[#000000] hover:bg-[#333333] rounded-full">+ Thêm mã giảm giá</button>
+          <button type="submit" class="px-5 py-2.5 text-xs font-semibold text-[#3B2022] bg-[#EFA0A3] hover:bg-[#E38B8F] rounded-full">+ Thêm mã giảm giá</button>
         </form>
 
-        <div class="border border-[#E4E4E4] rounded-2xl p-5 bg-white space-y-3">
+        <div class="border border-[#E9E1D2] rounded-2xl p-5 bg-white space-y-3">
           <h3 class="text-lg font-serif">Danh sách mã đang quản lý (${state.vouchers.length})</h3>
           <div class="space-y-2">
             ${state.vouchers.map(v => `
-              <div class="border border-[#E4E4E4] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 ${v.active ? '' : 'opacity-60'}">
+              <div class="border border-[#E9E1D2] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 ${v.active ? '' : 'opacity-60'}">
                 <div>
-                  <span class="font-mono font-bold text-[#000000]">${escapeHtml(v.code)}</span>
+                  <span class="font-mono font-bold text-[#3A391E]">${escapeHtml(v.code)}</span>
                   <span class="bn-badge ${v.active ? 'bn-badge-ok' : 'bn-badge-outline'} ml-1.5">${v.active ? 'Đang bật' : 'Đã tắt'}</span>
-                  <div class="text-[11px] text-[#6B6B6B] mt-0.5">${escapeHtml(v.desc || v.label)}${v.minSubtotal ? ` • Đơn từ ${formatVND(v.minSubtotal)}` : ''}</div>
+                  <div class="text-[11px] text-[#6F6A40] mt-0.5">${escapeHtml(v.desc || v.label)}${v.minSubtotal ? ` • Đơn từ ${formatVND(v.minSubtotal)}` : ''}</div>
                 </div>
                 <div class="flex gap-1.5">
-                  <button type="button" onclick="adminToggleVoucher('${escapeHtml(v.code)}')" class="px-3 py-1 border border-[#E4E4E4] hover:border-[#000000] rounded-full text-[11px]">${v.active ? 'Tắt' : 'Bật'}</button>
-                  <button type="button" onclick="adminDeleteVoucher('${escapeHtml(v.code)}')" class="px-3 py-1 border border-[#FECACA] text-[#991B1B] rounded-full text-[11px]">Xóa</button>
+                  <button type="button" onclick="adminToggleVoucher('${escapeHtml(v.code)}')" class="px-3 py-1 border border-[#E9E1D2] hover:border-[#B7B15A] rounded-full text-[11px]">${v.active ? 'Tắt' : 'Bật'}</button>
+                  <button type="button" onclick="adminDeleteVoucher('${escapeHtml(v.code)}')" class="px-3 py-1 border border-[#EFA0A3] text-[#7D2E34] rounded-full text-[11px]">Xóa</button>
                 </div>
               </div>
             `).join('')}
@@ -500,7 +500,7 @@ function buildAdminUsersHtml(currentAdmin) {
             ['seller', 'Cửa hàng'],
             ['admin', 'Admin']
           ].map(([k, lbl]) => `
-            <button type="button" onclick="adminUserRoleFilter='${k}'; renderAdminPage();" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full border ${adminUserRoleFilter === k ? 'bg-[#000000] text-white border-[#000000] font-semibold' : 'bg-white text-[#555555] border-[#E4E4E4]'}">${lbl}</button>
+            <button type="button" onclick="adminUserRoleFilter='${k}'; renderAdminPage();" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full border ${adminUserRoleFilter === k ? 'bg-[#B7B15A] text-[#2F2E14] border-[#B7B15A] font-semibold' : 'bg-white text-[#595634] border-[#E9E1D2]'}">${lbl}</button>
           `).join('')}
         </div>
         <input type="text" value="${escapeHtml(adminUserSearch)}" id="adminUserSearchInput" oninput="handleAdminUserSearch(this.value)" placeholder="Tìm tên, email hoặc SĐT..." class="bn-input sm:w-72 py-2 rounded-full" />
@@ -527,17 +527,17 @@ function buildAdminUsersHtml(currentAdmin) {
               return `
                 <tr>
                   <td>
-                    <div class="font-semibold text-[#000000]">${escapeHtml(u.name)}</div>
-                    <div class="text-[11px] font-mono text-[#6B6B6B]">${escapeHtml(u.email)}</div>
+                    <div class="font-semibold text-[#3A391E]">${escapeHtml(u.name)}</div>
+                    <div class="text-[11px] font-mono text-[#6F6A40]">${escapeHtml(u.email)}</div>
                   </td>
                   <td><span class="bn-badge bn-badge-soft">${escapeHtml(getRoleLabel(u))}</span></td>
-                  <td class="text-[#6B6B6B] tabular-nums">${escapeHtml(u.phone || '-')}</td>
+                  <td class="text-[#6F6A40] tabular-nums">${escapeHtml(u.phone || '-')}</td>
                   <td class="tabular-nums">${ordCnt}</td>
                   <td><span class="bn-badge ${u.status === 'locked' ? 'bn-badge-danger' : 'bn-badge-ok'}">${u.status === 'locked' ? 'Đã khóa' : 'Hoạt động'}</span></td>
                   <td class="text-right whitespace-nowrap space-x-1.5">
-                    ${isSelf ? '<span class="text-[11px] text-[#6B6B6B]">Đang đăng nhập</span>' : `
-                      <button type="button" onclick="adminResetPassword('${u.id}')" class="px-2.5 py-1 border border-[#E4E4E4] hover:border-[#000000] rounded-full text-[11px]">Reset MK</button>
-                      <button type="button" onclick="adminToggleUserLock('${u.id}')" class="px-2.5 py-1 rounded-full text-[11px] border ${u.status === 'locked' ? 'border-[#A7F3D0] text-[#065F46]' : 'border-[#FECACA] text-[#991B1B]'}">
+                    ${isSelf ? '<span class="text-[11px] text-[#6F6A40]">Đang đăng nhập</span>' : `
+                      <button type="button" onclick="adminResetPassword('${u.id}')" class="px-2.5 py-1 border border-[#E9E1D2] hover:border-[#B7B15A] rounded-full text-[11px]">Reset MK</button>
+                      <button type="button" onclick="adminToggleUserLock('${u.id}')" class="px-2.5 py-1 rounded-full text-[11px] border ${u.status === 'locked' ? 'border-[#B7B15A] text-[#464A1B]' : 'border-[#EFA0A3] text-[#7D2E34]'}">
                         ${u.status === 'locked' ? 'Mở khóa' : 'Khóa'}
                       </button>
                     `}
@@ -564,7 +564,7 @@ function buildAdminOrdersHtml() {
           ['3', 'Đang giao'],
           ['4', 'Hoàn tất']
         ].map(([k, lbl]) => `
-          <button type="button" onclick="adminOrderStepFilter='${k}'; renderAdminPage();" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full border ${adminOrderStepFilter === k ? 'bg-[#000000] text-white border-[#000000] font-semibold' : 'bg-white text-[#555555] border-[#E4E4E4]'}">${lbl}</button>
+          <button type="button" onclick="adminOrderStepFilter='${k}'; renderAdminPage();" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full border ${adminOrderStepFilter === k ? 'bg-[#B7B15A] text-[#2F2E14] border-[#B7B15A] font-semibold' : 'bg-white text-[#595634] border-[#E9E1D2]'}">${lbl}</button>
         `).join('')}
       </div>
 
@@ -588,18 +588,18 @@ function buildAdminOrdersHtml() {
                 <tr>
                   <td>
                     <a href="orders.html?id=${encodeURIComponent(o.id)}" class="font-mono font-semibold hover:underline">#${o.id}</a>
-                    <div class="text-[10.5px] text-[#6B6B6B]">${escapeHtml(o.createdAt)}</div>
+                    <div class="text-[10.5px] text-[#6F6A40]">${escapeHtml(o.createdAt)}</div>
                   </td>
                   <td>
                     <div class="font-medium">${escapeHtml(o.recipient)}</div>
-                    <div class="text-[10.5px] text-[#6B6B6B]">${o.buyerType === 'business' ? 'Doanh nghiệp B2B' : 'Cá nhân'}</div>
+                    <div class="text-[10.5px] text-[#6F6A40]">${o.buyerType === 'business' ? 'Doanh nghiệp B2B' : 'Cá nhân'}</div>
                   </td>
                   <td class="tabular-nums font-medium">${formatVND(o.subtotal || o.grandTotal)}</td>
-                  <td class="tabular-nums text-[#065F46] font-semibold">${formatVND(rev)}</td>
-                  <td class="tabular-nums text-[#6B6B6B]">${o.discount ? `-${formatVND(o.discount)} (${escapeHtml(o.voucherCode)})` : '0đ'}</td>
+                  <td class="tabular-nums text-[#464A1B] font-semibold">${formatVND(rev)}</td>
+                  <td class="tabular-nums text-[#6F6A40]">${o.discount ? `-${formatVND(o.discount)} (${escapeHtml(o.voucherCode)})` : '0đ'}</td>
                   <td><span class="bn-badge ${o.step === 4 ? 'bn-badge-ok' : 'bn-badge-soft'}">${getOrderStepLabel(o.step)}</span></td>
                   <td class="text-right whitespace-nowrap space-x-1.5">
-                    ${o.step < 4 ? `<button type="button" onclick="adminAdvanceOrder('${o.id}')" class="no-upper px-3 py-1 bg-[#000000] text-white rounded-full text-[11px]">Bước kế →</button>` : '<span class="text-[#6B6B6B]">Xong</span>'}
+                    ${o.step < 4 ? `<button type="button" onclick="adminAdvanceOrder('${o.id}')" class="no-upper px-3 py-1 bg-[#EFA0A3] text-[#3B2022] rounded-full text-[11px]">Bước kế →</button>` : '<span class="text-[#6F6A40]">Xong</span>'}
                   </td>
                 </tr>
               `;

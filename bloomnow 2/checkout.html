@@ -11,109 +11,109 @@
   <script src="assets/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="assets/css/theme.css" />
 </head>
-<body class="bg-[#FFFFFF] text-[#000000]">
+<body class="bg-[#FFFAF4] text-[#3A391E]">
   <div id="app-header"></div>
 
 
   <main class="max-w-7xl mx-auto px-3.5 sm:px-6 space-y-6 page-shell">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <p class="text-[11px] uppercase tracking-[0.14em] text-[#6B6B6B]">Bảo vệ chống bán trùng theo SKU</p>
-        <h1 class="text-3xl sm:text-4xl font-serif text-[#000000] mt-1">Hoàn tất đơn hàng</h1>
+        <p class="text-[11px] uppercase tracking-[0.14em] text-[#6F6A40]">Bảo vệ chống bán trùng theo SKU</p>
+        <h1 class="text-3xl sm:text-4xl font-serif text-[#3A391E] mt-1">Hoàn tất đơn hàng</h1>
       </div>
-      <a href="explore.html" class="text-xs text-[#6B6B6B] hover:text-[#000000] underline underline-offset-4">← Tiếp tục chọn thêm</a>
+      <a href="explore.html" class="text-xs text-[#6F6A40] hover:text-[#3A391E] underline underline-offset-4">← Tiếp tục chọn thêm</a>
     </div>
 
     <!-- Auth Required View -->
-    <div id="checkoutAuthView" class="hidden border border-[#E4E4E4] rounded-2xl p-12 text-center space-y-4 bg-white"></div>
+    <div id="checkoutAuthView" class="hidden border border-[#E9E1D2] rounded-2xl p-12 text-center space-y-4 bg-white"></div>
 
     <!-- Empty Cart View -->
-    <div id="checkoutEmptyView" class="hidden border border-[#E4E4E4] rounded-2xl p-12 text-center space-y-4">
-      <h2 class="text-2xl font-serif text-[#000000]">Giỏ hàng của bạn đang trống</h2>
-      <p class="text-xs text-[#6B6B6B] max-w-sm mx-auto">Hãy thêm ít nhất một mẻ bánh, bó hoa hoặc thiết kế riêng trước khi thanh toán.</p>
+    <div id="checkoutEmptyView" class="hidden border border-[#E9E1D2] rounded-2xl p-12 text-center space-y-4">
+      <h2 class="text-2xl font-serif text-[#3A391E]">Giỏ hàng của bạn đang trống</h2>
+      <p class="text-xs text-[#6F6A40] max-w-sm mx-auto">Hãy thêm ít nhất một mẻ bánh, bó hoa hoặc thiết kế riêng trước khi thanh toán.</p>
       <div class="flex justify-center gap-3">
-        <a href="explore.html" class="px-5 py-2.5 text-xs uppercase tracking-wider bg-[#000000] text-white rounded-full">Mở thực đơn</a>
-        <a href="orders.html" class="px-5 py-2.5 text-xs uppercase tracking-wider border border-[#E4E4E4] rounded-full">Xem đơn đã đặt</a>
+        <a href="explore.html" class="px-5 py-2.5 text-xs uppercase tracking-wider bg-[#EFA0A3] text-[#3B2022] rounded-full">Mở thực đơn</a>
+        <a href="orders.html" class="px-5 py-2.5 text-xs uppercase tracking-wider border border-[#E9E1D2] rounded-full">Xem đơn đã đặt</a>
       </div>
     </div>
 
     <!-- Active Checkout Wrapper -->
     <div id="checkoutActiveWrap" class="space-y-6">
-      <div id="ckB2bBanner" class="hidden bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] rounded-2xl px-5 py-3 text-xs"></div>
-      <div id="softLockBanner" class="bg-[#F5F5F5] border border-[#E4E4E4] rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+      <div id="ckB2bBanner" class="hidden bg-[#EDF0D0] border border-[#B7B15A] text-[#464A1B] rounded-2xl px-5 py-3 text-xs"></div>
+      <div id="softLockBanner" class="bg-[#FFE8E7] border border-[#FFCDCC] rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
         <div class="flex items-start sm:items-center gap-2.5">
-          <span class="w-2 h-2 rounded-full bg-[#000000] live-dot mt-1.5 sm:mt-0 shrink-0"></span>
+          <span class="w-2 h-2 rounded-full bg-[#EFA0A3] live-dot mt-1.5 sm:mt-0 shrink-0"></span>
           <div>
-            <span class="font-semibold text-[#000000]">Đang tạm khóa mẫu (Soft-Lock):</span>
-            <span id="softLockSkuList" class="font-mono text-[#333333] ml-1 tabular-nums"></span>
+            <span class="font-semibold text-[#3A391E]">Đang tạm khóa mẫu (Soft-Lock):</span>
+            <span id="softLockSkuList" class="font-mono text-[#4D4A2B] ml-1 tabular-nums"></span>
           </div>
         </div>
         <div class="flex items-center gap-3 shrink-0">
-          <span id="softLockTimerText" class="px-3.5 py-1 rounded-full bg-white border border-[#D9D9D9] font-mono font-bold text-[#000000] tabular-nums">10:00</span>
-          <button type="button" onclick="simulateSoftLockExpire()" class="text-[11px] text-[#6B6B6B] hover:text-[#000000] underline">Test hết giờ</button>
+          <span id="softLockTimerText" class="px-3.5 py-1 rounded-full bg-[#FFFAF4] border border-[#EFA0A3] font-mono font-bold text-[#4E2628] tabular-nums">10:00</span>
+          <button type="button" onclick="simulateSoftLockExpire()" class="text-[11px] text-[#6F6A40] hover:text-[#3A391E] underline">Test hết giờ</button>
         </div>
       </div>
 
-      <div id="softLockExpiredView" class="hidden border border-[#E4E4E4] rounded-2xl p-10 text-center space-y-4">
-        <h2 class="text-2xl font-serif text-[#000000]">Đã hết 10 phút tạm giữ mẫu</h2>
-        <p class="text-xs text-[#6B6B6B] max-w-md mx-auto leading-relaxed">Hệ thống đã tự động mở khóa số lượng tồn kho cho các mẫu độc bản để khách khác có thể đặt. Bạn có thể bấm bên dưới để khóa lại mẫu.</p>
+      <div id="softLockExpiredView" class="hidden border border-[#E9E1D2] rounded-2xl p-10 text-center space-y-4">
+        <h2 class="text-2xl font-serif text-[#3A391E]">Đã hết 10 phút tạm giữ mẫu</h2>
+        <p class="text-xs text-[#6F6A40] max-w-md mx-auto leading-relaxed">Hệ thống đã tự động mở khóa số lượng tồn kho cho các mẫu độc bản để khách khác có thể đặt. Bạn có thể bấm bên dưới để khóa lại mẫu.</p>
         <div class="flex justify-center gap-3">
-          <button type="button" onclick="reAcquireSoftLock()" class="px-5 py-2.5 text-xs font-medium text-white bg-[#000000] rounded-full">Khóa lại mẫu (10:00)</button>
-          <a href="index.html" class="px-5 py-2.5 text-xs font-medium border border-[#E4E4E4] rounded-full">Về trang chủ</a>
+          <button type="button" onclick="reAcquireSoftLock()" class="px-5 py-2.5 text-xs font-semibold text-[#3B2022] bg-[#EFA0A3] rounded-full">Khóa lại mẫu (10:00)</button>
+          <a href="index.html" class="px-5 py-2.5 text-xs font-medium border border-[#E9E1D2] rounded-full">Về trang chủ</a>
         </div>
       </div>
 
       <form id="checkoutForm" onsubmit="confirmOrderPayment(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-7">
         <div class="lg:col-span-7 space-y-5">
           <!-- Step 1 -->
-          <div class="border border-[#E4E4E4] rounded-2xl p-5 space-y-3.5">
-            <h2 class="text-lg font-serif text-[#000000]">1. Thông tin người nhận</h2>
+          <div class="border border-[#E9E1D2] rounded-2xl p-5 space-y-3.5">
+            <h2 class="text-lg font-serif text-[#3A391E]">1. Thông tin người nhận</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-[11px] text-[#6B6B6B] mb-1">Họ và tên *</label>
-                <input id="ckName" type="text" required value="Nguyễn Minh Thư" class="w-full px-3.5 py-2.5 text-xs border border-[#E4E4E4] rounded-xl focus:outline-none focus:border-[#000000]" />
+                <label class="block text-[11px] text-[#6F6A40] mb-1">Họ và tên *</label>
+                <input id="ckName" type="text" required value="Nguyễn Minh Thư" class="w-full px-3.5 py-2.5 text-xs border border-[#E9E1D2] rounded-xl focus:outline-none focus:border-[#B7B15A]" />
               </div>
               <div>
-                <label class="block text-[11px] text-[#6B6B6B] mb-1">Số điện thoại *</label>
-                <input id="ckPhone" type="tel" required value="0909 456 789" class="w-full px-3.5 py-2.5 text-xs border border-[#E4E4E4] rounded-xl focus:outline-none focus:border-[#000000]" />
+                <label class="block text-[11px] text-[#6F6A40] mb-1">Số điện thoại *</label>
+                <input id="ckPhone" type="tel" required value="0909 456 789" class="w-full px-3.5 py-2.5 text-xs border border-[#E9E1D2] rounded-xl focus:outline-none focus:border-[#B7B15A]" />
               </div>
             </div>
             <div>
-              <label class="block text-[11px] text-[#6B6B6B] mb-1">Địa chỉ nhận hàng *</label>
-              <input id="ckAddress" type="text" required class="w-full px-3.5 py-2.5 text-xs border border-[#E4E4E4] rounded-xl focus:outline-none focus:border-[#000000]" />
+              <label class="block text-[11px] text-[#6F6A40] mb-1">Địa chỉ nhận hàng *</label>
+              <input id="ckAddress" type="text" required class="w-full px-3.5 py-2.5 text-xs border border-[#E9E1D2] rounded-xl focus:outline-none focus:border-[#B7B15A]" />
             </div>
           </div>
 
           <!-- Step 2 -->
-          <div class="border border-[#E4E4E4] rounded-2xl p-5 space-y-3.5">
-            <h2 class="text-lg font-serif text-[#000000]">2. Thời gian giao hàng</h2>
+          <div class="border border-[#E9E1D2] rounded-2xl p-5 space-y-3.5">
+            <h2 class="text-lg font-serif text-[#3A391E]">2. Thời gian giao hàng</h2>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
               <label class="cursor-pointer">
                 <input type="radio" name="scheduleType" value="now" checked onchange="onScheduleTypeChange()" class="peer sr-only" />
-                <div class="p-3.5 rounded-xl border border-[#E4E4E4] peer-checked:border-[#000000] peer-checked:bg-[#F5F5F5]">
-                  <div class="font-semibold text-[#000000]">Giao hỏa tốc ngay</div>
-                  <div id="ckNowEtaText" class="text-[11px] text-[#6B6B6B] mt-0.5">ETA 20–30 phút</div>
+                <div class="p-3.5 rounded-xl border border-[#E9E1D2] peer-checked:border-[#EFA0A3] peer-checked:bg-[#FFE8E7]">
+                  <div class="font-semibold text-[#3A391E]">Giao hỏa tốc ngay</div>
+                  <div id="ckNowEtaText" class="text-[11px] text-[#6F6A40] mt-0.5">ETA 20–30 phút</div>
                 </div>
               </label>
               <label class="cursor-pointer">
                 <input type="radio" name="scheduleType" value="today-slot" onchange="onScheduleTypeChange()" class="peer sr-only" />
-                <div class="p-3.5 rounded-xl border border-[#E4E4E4] peer-checked:border-[#000000] peer-checked:bg-[#F5F5F5]">
-                  <div class="font-semibold text-[#000000]">Hẹn giờ hôm nay</div>
-                  <div class="text-[11px] text-[#6B6B6B] mt-0.5">Chọn khung giờ giao</div>
+                <div class="p-3.5 rounded-xl border border-[#E9E1D2] peer-checked:border-[#EFA0A3] peer-checked:bg-[#FFE8E7]">
+                  <div class="font-semibold text-[#3A391E]">Hẹn giờ hôm nay</div>
+                  <div class="text-[11px] text-[#6F6A40] mt-0.5">Chọn khung giờ giao</div>
                 </div>
               </label>
               <label class="cursor-pointer">
                 <input type="radio" name="scheduleType" value="future" onchange="onScheduleTypeChange()" class="peer sr-only" />
-                <div class="p-3.5 rounded-xl border border-[#E4E4E4] peer-checked:border-[#000000] peer-checked:bg-[#F5F5F5]">
-                  <div class="font-semibold text-[#000000]">Đặt trước ngày khác</div>
-                  <div class="text-[11px] text-[#6B6B6B] mt-0.5">Chọn ngày và giờ</div>
+                <div class="p-3.5 rounded-xl border border-[#E9E1D2] peer-checked:border-[#EFA0A3] peer-checked:bg-[#FFE8E7]">
+                  <div class="font-semibold text-[#3A391E]">Đặt trước ngày khác</div>
+                  <div class="text-[11px] text-[#6F6A40] mt-0.5">Chọn ngày và giờ</div>
                 </div>
               </label>
             </div>
 
-            <div id="todaySlotWrap" class="hidden bg-[#FAFAFA] border border-[#E4E4E4] rounded-xl p-3.5">
-              <label class="block text-[11px] text-[#6B6B6B] mb-1.5">Khung giờ nhận trong hôm nay</label>
-              <select id="todaySlotSelect" class="w-full px-3 py-2 text-xs font-semibold bg-white border border-[#E4E4E4] rounded-xl">
+            <div id="todaySlotWrap" class="hidden bg-[#FFF6F2] border border-[#E9E1D2] rounded-xl p-3.5">
+              <label class="block text-[11px] text-[#6F6A40] mb-1.5">Khung giờ nhận trong hôm nay</label>
+              <select id="todaySlotSelect" class="w-full px-3 py-2 text-xs font-semibold bg-white border border-[#E9E1D2] rounded-xl">
                 <option value="Hôm nay • 16:00 – 17:00">16:00 – 17:00</option>
                 <option value="Hôm nay • 17:00 – 18:00">17:00 – 18:00</option>
                 <option value="Hôm nay • 18:00 – 19:30">18:00 – 19:30</option>
@@ -121,14 +121,14 @@
               </select>
             </div>
 
-            <div id="futureDateWrap" class="hidden bg-[#FAFAFA] border border-[#E4E4E4] rounded-xl p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div id="futureDateWrap" class="hidden bg-[#FFF6F2] border border-[#E9E1D2] rounded-xl p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-[11px] text-[#6B6B6B] mb-1">Ngày giao</label>
-                <input id="futureDateInput" type="date" class="w-full px-3 py-2 text-xs font-semibold bg-white border border-[#E4E4E4] rounded-xl" />
+                <label class="block text-[11px] text-[#6F6A40] mb-1">Ngày giao</label>
+                <input id="futureDateInput" type="date" class="w-full px-3 py-2 text-xs font-semibold bg-white border border-[#E9E1D2] rounded-xl" />
               </div>
               <div>
-                <label class="block text-[11px] text-[#6B6B6B] mb-1">Khung giờ giao</label>
-                <select id="futureSlotSelect" class="w-full px-3 py-2 text-xs font-semibold bg-white border border-[#E4E4E4] rounded-xl">
+                <label class="block text-[11px] text-[#6F6A40] mb-1">Khung giờ giao</label>
+                <select id="futureSlotSelect" class="w-full px-3 py-2 text-xs font-semibold bg-white border border-[#E9E1D2] rounded-xl">
                   <option value="08:00 – 09:30">08:00 – 09:30</option>
                   <option value="10:00 – 12:00">10:00 – 12:00</option>
                   <option value="14:00 – 16:00">14:00 – 16:00</option>
@@ -140,37 +140,37 @@
           </div>
 
           <!-- Step 3 -->
-          <div class="border border-[#E4E4E4] rounded-2xl p-5 space-y-3">
-            <h2 class="text-lg font-serif text-[#000000]">3. Phương thức vận chuyển</h2>
+          <div class="border border-[#E9E1D2] rounded-2xl p-5 space-y-3">
+            <h2 class="text-lg font-serif text-[#3A391E]">3. Phương thức vận chuyển</h2>
             <div class="space-y-2 text-xs">
-              <label class="flex items-center justify-between p-3.5 border border-[#E4E4E4] rounded-xl cursor-pointer hover:border-[#000000]">
+              <label class="flex items-center justify-between p-3.5 border border-[#E9E1D2] rounded-xl cursor-pointer hover:border-[#B7B15A]">
                 <div class="flex items-center gap-3">
-                  <input type="radio" name="deliveryMethod" value="grab" checked onchange="recalculateCheckout()" class="accent-[#000000]" />
+                  <input type="radio" name="deliveryMethod" value="grab" checked onchange="recalculateCheckout()" class="accent-[#B7B15A]" />
                   <div>
-                    <div class="font-semibold text-[#000000]">GrabExpress Hỏa Tốc</div>
-                    <div id="grabMetaText" class="text-[11px] text-[#6B6B6B]">Túi giữ nhiệt và cố định form</div>
+                    <div class="font-semibold text-[#3A391E]">GrabExpress Hỏa Tốc</div>
+                    <div id="grabMetaText" class="text-[11px] text-[#6F6A40]">Túi giữ nhiệt và cố định form</div>
                   </div>
                 </div>
                 <span id="grabFeeText" class="font-semibold tabular-nums">24.000đ</span>
               </label>
 
-              <label class="flex items-center justify-between p-3.5 border border-[#E4E4E4] rounded-xl cursor-pointer hover:border-[#000000]">
+              <label class="flex items-center justify-between p-3.5 border border-[#E9E1D2] rounded-xl cursor-pointer hover:border-[#B7B15A]">
                 <div class="flex items-center gap-3">
-                  <input type="radio" name="deliveryMethod" value="aha" onchange="recalculateCheckout()" class="accent-[#000000]" />
+                  <input type="radio" name="deliveryMethod" value="aha" onchange="recalculateCheckout()" class="accent-[#B7B15A]" />
                   <div>
-                    <div class="font-semibold text-[#000000]">Ahamove Giao Nhanh</div>
-                    <div id="ahaMetaText" class="text-[11px] text-[#6B6B6B]">Cước phí tối ưu theo km</div>
+                    <div class="font-semibold text-[#3A391E]">Ahamove Giao Nhanh</div>
+                    <div id="ahaMetaText" class="text-[11px] text-[#6F6A40]">Cước phí tối ưu theo km</div>
                   </div>
                 </div>
                 <span id="ahaFeeText" class="font-semibold tabular-nums">20.000đ</span>
               </label>
 
-              <label class="flex items-center justify-between p-3.5 border border-[#E4E4E4] rounded-xl cursor-pointer hover:border-[#000000]">
+              <label class="flex items-center justify-between p-3.5 border border-[#E9E1D2] rounded-xl cursor-pointer hover:border-[#B7B15A]">
                 <div class="flex items-center gap-3">
-                  <input type="radio" name="deliveryMethod" value="pickup" onchange="recalculateCheckout()" class="accent-[#000000]" />
+                  <input type="radio" name="deliveryMethod" value="pickup" onchange="recalculateCheckout()" class="accent-[#B7B15A]" />
                   <div>
-                    <div class="font-semibold text-[#000000]">Tự đến lấy tại tiệm</div>
-                    <div id="pickupAddressHint" class="text-[11px] text-[#6B6B6B]">Nhận trực tiếp tại quầy</div>
+                    <div class="font-semibold text-[#3A391E]">Tự đến lấy tại tiệm</div>
+                    <div id="pickupAddressHint" class="text-[11px] text-[#6F6A40]">Nhận trực tiếp tại quầy</div>
                   </div>
                 </div>
                 <span class="font-semibold">Miễn phí (0đ)</span>
@@ -179,40 +179,40 @@
           </div>
 
           <!-- Step 4 -->
-          <div class="border border-[#E4E4E4] rounded-2xl p-5 space-y-3.5">
-            <h2 class="text-lg font-serif text-[#000000]">4. Ghi chú &amp; Cá nhân hóa</h2>
+          <div class="border border-[#E9E1D2] rounded-2xl p-5 space-y-3.5">
+            <h2 class="text-lg font-serif text-[#3A391E]">4. Ghi chú &amp; Cá nhân hóa</h2>
             <div>
-              <div class="flex justify-between text-[11px] text-[#6B6B6B] mb-1">
+              <div class="flex justify-between text-[11px] text-[#6F6A40] mb-1">
                 <label for="ckCardNote">Lời chúc viết thiệp tay</label>
                 <span id="cardNoteCounter" class="font-mono tabular-nums">0/150</span>
               </div>
-              <textarea id="ckCardNote" maxlength="150" rows="2" oninput="updateCharCounters()" placeholder="VD: Chúc mừng sinh nhật tuổi mới thật rực rỡ!" class="w-full px-3.5 py-2.5 text-xs border border-[#E4E4E4] rounded-xl focus:outline-none focus:border-[#000000]"></textarea>
+              <textarea id="ckCardNote" maxlength="150" rows="2" oninput="updateCharCounters()" placeholder="VD: Chúc mừng sinh nhật tuổi mới thật rực rỡ!" class="w-full px-3.5 py-2.5 text-xs border border-[#E9E1D2] rounded-xl focus:outline-none focus:border-[#B7B15A]"></textarea>
             </div>
             <div>
-              <div class="flex justify-between text-[11px] text-[#6B6B6B] mb-1">
+              <div class="flex justify-between text-[11px] text-[#6F6A40] mb-1">
                 <label for="ckCakeNote">Chữ viết trên bánh kem</label>
                 <span id="cakeNoteCounter" class="font-mono tabular-nums">0/40</span>
               </div>
-              <input id="ckCakeNote" type="text" maxlength="40" oninput="updateCharCounters()" placeholder="VD: Happy Birthday Minh Anh 24+" class="w-full px-3.5 py-2.5 text-xs border border-[#E4E4E4] rounded-xl focus:outline-none focus:border-[#000000]" />
+              <input id="ckCakeNote" type="text" maxlength="40" oninput="updateCharCounters()" placeholder="VD: Happy Birthday Minh Anh 24+" class="w-full px-3.5 py-2.5 text-xs border border-[#E9E1D2] rounded-xl focus:outline-none focus:border-[#B7B15A]" />
             </div>
           </div>
 
           <!-- Step 5 -->
-          <div class="border border-[#E4E4E4] rounded-2xl p-5 space-y-4">
-            <h2 class="text-lg font-serif text-[#000000]">5. Hình thức thanh toán</h2>
+          <div class="border border-[#E9E1D2] rounded-2xl p-5 space-y-4">
+            <h2 class="text-lg font-serif text-[#3A391E]">5. Hình thức thanh toán</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
               <label class="cursor-pointer">
                 <input type="radio" name="paymentMode" value="full" checked onchange="recalculateCheckout()" class="peer sr-only" />
-                <div class="p-3.5 rounded-xl border border-[#E4E4E4] peer-checked:border-[#000000] peer-checked:bg-[#F5F5F5]">
-                  <div class="font-semibold text-[#000000]">Trả trước 100%</div>
-                  <div class="text-[11px] text-[#6B6B6B] mt-0.5">Giữ mẫu hàng tươi sẵn có ngay</div>
+                <div class="p-3.5 rounded-xl border border-[#E9E1D2] peer-checked:border-[#EFA0A3] peer-checked:bg-[#FFE8E7]">
+                  <div class="font-semibold text-[#3A391E]">Trả trước 100%</div>
+                  <div class="text-[11px] text-[#6F6A40] mt-0.5">Giữ mẫu hàng tươi sẵn có ngay</div>
                 </div>
               </label>
               <label class="cursor-pointer">
                 <input type="radio" name="paymentMode" value="deposit" onchange="recalculateCheckout()" class="peer sr-only" />
-                <div class="p-3.5 rounded-xl border border-[#E4E4E4] peer-checked:border-[#000000] peer-checked:bg-[#F5F5F5]">
-                  <div class="font-semibold text-[#000000]">Đặt cọc 50%</div>
-                  <div class="text-[11px] text-[#6B6B6B] mt-0.5">Cho đơn thiết kế riêng hoặc đặt trước</div>
+                <div class="p-3.5 rounded-xl border border-[#E9E1D2] peer-checked:border-[#EFA0A3] peer-checked:bg-[#FFE8E7]">
+                  <div class="font-semibold text-[#3A391E]">Đặt cọc 50%</div>
+                  <div class="text-[11px] text-[#6F6A40] mt-0.5">Cho đơn thiết kế riêng hoặc đặt trước</div>
                 </div>
               </label>
             </div>
@@ -220,49 +220,49 @@
             <div class="flex flex-wrap gap-2 text-xs">
               <label class="cursor-pointer">
                 <input type="radio" name="payChannel" value="vietqr" checked onchange="updatePaymentChannelUI()" class="peer sr-only" />
-                <span class="inline-block px-3.5 py-1.5 rounded-full border border-[#E4E4E4] font-medium peer-checked:bg-[#000000] peer-checked:text-white peer-checked:border-[#000000]">VietQR</span>
+                <span class="inline-block px-3.5 py-1.5 rounded-full border border-[#E9E1D2] font-medium peer-checked:bg-[#B7B15A] peer-checked:text-[#2F2E14] peer-checked:border-[#B7B15A]">VietQR</span>
               </label>
               <label class="cursor-pointer">
                 <input type="radio" name="payChannel" value="momo" onchange="updatePaymentChannelUI()" class="peer sr-only" />
-                <span class="inline-block px-3.5 py-1.5 rounded-full border border-[#E4E4E4] font-medium peer-checked:bg-[#000000] peer-checked:text-white peer-checked:border-[#000000]">MoMo</span>
+                <span class="inline-block px-3.5 py-1.5 rounded-full border border-[#E9E1D2] font-medium peer-checked:bg-[#B7B15A] peer-checked:text-[#2F2E14] peer-checked:border-[#B7B15A]">MoMo</span>
               </label>
               <label class="cursor-pointer">
                 <input type="radio" name="payChannel" value="zalopay" onchange="updatePaymentChannelUI()" class="peer sr-only" />
-                <span class="inline-block px-3.5 py-1.5 rounded-full border border-[#E4E4E4] font-medium peer-checked:bg-[#000000] peer-checked:text-white peer-checked:border-[#000000]">ZaloPay</span>
+                <span class="inline-block px-3.5 py-1.5 rounded-full border border-[#E9E1D2] font-medium peer-checked:bg-[#B7B15A] peer-checked:text-[#2F2E14] peer-checked:border-[#B7B15A]">ZaloPay</span>
               </label>
             </div>
 
-            <div class="bg-[#FAFAFA] border border-[#E4E4E4] rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
-              <svg width="112" height="112" viewBox="0 0 116 116" class="bg-white p-2 rounded-xl border border-[#E4E4E4] shrink-0">
+            <div class="bg-[#FFF6F2] border border-[#E9E1D2] rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
+              <svg width="112" height="112" viewBox="0 0 116 116" class="bg-white p-2 rounded-xl border border-[#E9E1D2] shrink-0">
                 <rect width="116" height="116" fill="#FFFFFF"/>
-                <rect x="8" y="8" width="28" height="28" fill="none" stroke="#000" stroke-width="5"/>
-                <rect x="16" y="16" width="12" height="12" fill="#000"/>
-                <rect x="80" y="8" width="28" height="28" fill="none" stroke="#000" stroke-width="5"/>
-                <rect x="88" y="16" width="12" height="12" fill="#000"/>
-                <rect x="8" y="80" width="28" height="28" fill="none" stroke="#000" stroke-width="5"/>
-                <rect x="16" y="88" width="12" height="12" fill="#000"/>
-                <rect x="46" y="10" width="8" height="10" fill="#000"/>
-                <rect x="60" y="10" width="10" height="18" fill="#000"/>
-                <rect x="46" y="30" width="12" height="12" fill="#000"/>
-                <rect x="10" y="48" width="16" height="8" fill="#000"/>
-                <rect x="34" y="48" width="26" height="10" fill="#000"/>
-                <rect x="68" y="48" width="14" height="14" fill="#000"/>
-                <rect x="92" y="48" width="14" height="10" fill="#000"/>
-                <rect x="46" y="66" width="14" height="12" fill="#000"/>
-                <rect x="70" y="70" width="18" height="8" fill="#000"/>
-                <rect x="48" y="86" width="16" height="16" fill="#000"/>
-                <rect x="72" y="86" width="14" height="16" fill="#000"/>
-                <rect x="94" y="78" width="12" height="24" fill="#000"/>
+                <rect x="8" y="8" width="28" height="28" fill="none" stroke="#3A391E" stroke-width="5"/>
+                <rect x="16" y="16" width="12" height="12" fill="#3A391E"/>
+                <rect x="80" y="8" width="28" height="28" fill="none" stroke="#3A391E" stroke-width="5"/>
+                <rect x="88" y="16" width="12" height="12" fill="#3A391E"/>
+                <rect x="8" y="80" width="28" height="28" fill="none" stroke="#3A391E" stroke-width="5"/>
+                <rect x="16" y="88" width="12" height="12" fill="#3A391E"/>
+                <rect x="46" y="10" width="8" height="10" fill="#3A391E"/>
+                <rect x="60" y="10" width="10" height="18" fill="#3A391E"/>
+                <rect x="46" y="30" width="12" height="12" fill="#3A391E"/>
+                <rect x="10" y="48" width="16" height="8" fill="#3A391E"/>
+                <rect x="34" y="48" width="26" height="10" fill="#3A391E"/>
+                <rect x="68" y="48" width="14" height="14" fill="#3A391E"/>
+                <rect x="92" y="48" width="14" height="10" fill="#3A391E"/>
+                <rect x="46" y="66" width="14" height="12" fill="#3A391E"/>
+                <rect x="70" y="70" width="18" height="8" fill="#3A391E"/>
+                <rect x="48" y="86" width="16" height="16" fill="#3A391E"/>
+                <rect x="72" y="86" width="14" height="16" fill="#3A391E"/>
+                <rect x="94" y="78" width="12" height="24" fill="#3A391E"/>
               </svg>
               <div class="text-xs space-y-1.5 flex-1 w-full">
-                <div id="payChannelTitle" class="font-semibold text-[#000000]">Quét mã VietQR | Vietcombank TP.HCM</div>
-                <div class="text-[#6B6B6B]">Chủ TK: <strong class="text-[#000000]">CONG TY TNHH BLOOMNOW VN</strong> • STK: <strong class="font-mono text-[#000000]">1028 6688 9900</strong></div>
+                <div id="payChannelTitle" class="font-semibold text-[#3A391E]">Quét mã VietQR | Vietcombank TP.HCM</div>
+                <div class="text-[#6F6A40]">Chủ TK: <strong class="text-[#3A391E]">CONG TY TNHH BLOOMNOW VN</strong> • STK: <strong class="font-mono text-[#3A391E]">1028 6688 9900</strong></div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-[#6B6B6B]">Nội dung CK: <strong id="ckTransferSyntax" class="font-mono text-[#000000]">BLOOMNOW26118</strong></span>
-                  <button type="button" onclick="copyToClipboard(document.getElementById('ckTransferSyntax').textContent, 'Đã sao chép cú pháp chuyển khoản')" class="px-2.5 py-0.5 text-[11px] bg-white border border-[#E4E4E4] rounded-full hover:border-[#000000]">Sao chép</button>
+                  <span class="text-[#6F6A40]">Nội dung CK: <strong id="ckTransferSyntax" class="font-mono text-[#3A391E]">BLOOMNOW26118</strong></span>
+                  <button type="button" onclick="copyToClipboard(document.getElementById('ckTransferSyntax').textContent, 'Đã sao chép cú pháp chuyển khoản')" class="px-2.5 py-0.5 text-[11px] bg-white border border-[#E9E1D2] rounded-full hover:border-[#B7B15A]">Sao chép</button>
                 </div>
-                <div class="text-[#6B6B6B]">Số tiền chuyển ngay: <strong id="ckQrPayNow" class="text-sm text-[#000000] tabular-nums">0đ</strong></div>
-                <div class="text-[11px] text-[#6B6B6B] italic">Luồng thanh toán mô phỏng, không trừ tiền thật.</div>
+                <div class="text-[#6F6A40]">Số tiền chuyển ngay: <strong id="ckQrPayNow" class="text-sm text-[#3A391E] tabular-nums">0đ</strong></div>
+                <div class="text-[11px] text-[#6F6A40] italic">Luồng thanh toán mô phỏng, không trừ tiền thật.</div>
               </div>
             </div>
           </div>
@@ -270,41 +270,41 @@
 
         <!-- Sticky Summary -->
         <div class="lg:col-span-5">
-          <div class="border border-[#E4E4E4] rounded-2xl p-5 sm:p-6 space-y-4 sticky top-24 bg-white">
-            <h2 class="text-xl font-serif text-[#000000]">Tóm tắt đơn hàng</h2>
+          <div class="border border-[#E9E1D2] rounded-2xl p-5 sm:p-6 space-y-4 sticky top-24 bg-white">
+            <h2 class="text-xl font-serif text-[#3A391E]">Tóm tắt đơn hàng</h2>
             <div id="ckItemsList" class="space-y-2.5 max-h-60 overflow-y-auto pr-1 text-xs"></div>
 
-            <div id="ckCrossSellBox" class="hidden bg-[#FAFAFA] border border-[#E4E4E4] rounded-xl p-3.5 space-y-2">
-              <div class="text-[11px] font-semibold text-[#000000]">Gợi ý mua kèm nhanh</div>
+            <div id="ckCrossSellBox" class="hidden bg-[#FFF6F2] border border-[#E9E1D2] rounded-xl p-3.5 space-y-2">
+              <div class="text-[11px] font-semibold text-[#3A391E]">Gợi ý mua kèm nhanh</div>
               <div id="ckCrossSellList" class="space-y-1.5"></div>
             </div>
 
             <div class="space-y-2">
               <div class="flex gap-2">
-                <input id="ckVoucherInput" type="text" placeholder="Mã giảm giá (CUOINGAY20...)" class="flex-1 px-3 py-2 text-xs font-mono uppercase border border-[#E4E4E4] rounded-xl focus:outline-none focus:border-[#000000]" />
-                <button type="button" onclick="applyVoucherFromInput('ckVoucherInput')" class="px-3.5 py-2 text-xs font-semibold text-white bg-[#000000] rounded-xl">Áp mã</button>
+                <input id="ckVoucherInput" type="text" placeholder="Mã giảm giá (CUOINGAY20...)" class="flex-1 px-3 py-2 text-xs font-mono uppercase border border-[#E9E1D2] rounded-xl focus:outline-none focus:border-[#B7B15A]" />
+                <button type="button" onclick="applyVoucherFromInput('ckVoucherInput')" class="px-3.5 py-2 text-xs font-semibold text-[#3B2022] bg-[#EFA0A3] rounded-xl">Áp mã</button>
               </div>
               <div id="ckVoucherChips" class="flex flex-wrap gap-1.5"></div>
               <p id="ckVoucherMsg" class="hidden text-[11px] font-semibold"></p>
             </div>
 
-            <div class="space-y-2 pt-3 border-t border-[#E4E4E4] text-xs">
-              <div class="flex justify-between text-[#6B6B6B]"><span>Tạm tính</span><span id="ckSubtotal" class="font-semibold text-[#000000] tabular-nums">0đ</span></div>
-              <div class="flex justify-between text-[#6B6B6B]"><span>Phí dịch vụ nền tảng</span><span id="ckServiceFee" class="font-semibold text-[#000000] tabular-nums">8.000đ</span></div>
-              <div class="flex justify-between text-[#6B6B6B]"><span id="ckShipLabel">Phí vận chuyển</span><span id="ckShipFee" class="font-semibold text-[#000000] tabular-nums">0đ</span></div>
+            <div class="space-y-2 pt-3 border-t border-[#E9E1D2] text-xs">
+              <div class="flex justify-between text-[#6F6A40]"><span>Tạm tính</span><span id="ckSubtotal" class="font-semibold text-[#3A391E] tabular-nums">0đ</span></div>
+              <div class="flex justify-between text-[#6F6A40]"><span>Phí dịch vụ nền tảng</span><span id="ckServiceFee" class="font-semibold text-[#3A391E] tabular-nums">8.000đ</span></div>
+              <div class="flex justify-between text-[#6F6A40]"><span id="ckShipLabel">Phí vận chuyển</span><span id="ckShipFee" class="font-semibold text-[#3A391E] tabular-nums">0đ</span></div>
               <div id="ckDiscountRow" class="hidden flex justify-between font-semibold"><span id="ckDiscountName">Mã giảm giá</span><span id="ckDiscountAmt" class="tabular-nums">-0đ</span></div>
-              <div class="flex justify-between text-sm font-semibold pt-2.5 border-t border-[#F0F0F0]"><span>Tổng giá trị đơn</span><span id="ckGrandTotal" class="tabular-nums">0đ</span></div>
-              <div class="flex justify-between items-center bg-[#F5F5F5] border border-[#E4E4E4] px-3.5 py-2.5 rounded-xl font-semibold">
+              <div class="flex justify-between text-sm font-semibold pt-2.5 border-t border-[#F3ECE0]"><span>Tổng giá trị đơn</span><span id="ckGrandTotal" class="tabular-nums">0đ</span></div>
+              <div class="flex justify-between items-center bg-[#FFE8E7] border border-[#E9E1D2] px-3.5 py-2.5 rounded-xl font-semibold">
                 <span id="ckPayNowLabel">Cần thanh toán ngay (100%)</span>
                 <span id="ckPayNowVal" class="text-lg font-serif tabular-nums">0đ</span>
               </div>
-              <div id="ckRemainingRow" class="hidden flex justify-between text-xs text-[#6B6B6B] px-1">
+              <div id="ckRemainingRow" class="hidden flex justify-between text-xs text-[#6F6A40] px-1">
                 <span>Còn lại khi nhận hàng</span>
                 <span id="ckRemainingVal" class="tabular-nums">0đ</span>
               </div>
             </div>
 
-            <button type="submit" class="w-full py-3.5 text-xs uppercase tracking-wider font-medium text-white bg-[#000000] hover:bg-[#333333] rounded-full transition-colors">
+            <button type="submit" class="w-full py-3.5 text-xs uppercase tracking-wider font-semibold text-[#3B2022] bg-[#EFA0A3] hover:bg-[#E38B8F] rounded-full transition-colors">
               Xác nhận đã thanh toán (Mô phỏng)
             </button>
           </div>
