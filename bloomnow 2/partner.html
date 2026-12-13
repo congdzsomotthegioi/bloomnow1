@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hợp tác Đối tác & Doanh nghiệp B2B | BloomNow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+</head>
+<body class="bg-[#FFFFFF] text-[#000000]">
+  <div id="app-header"></div>
+
+
+  <main class="max-w-6xl mx-auto px-3.5 sm:px-6 space-y-10 page-shell">
+    <section class="border border-[#E4E4E4] rounded-2xl p-7 sm:p-10 bg-white flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div class="space-y-3 max-w-2xl">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-[#6B6B6B]">Hệ sinh thái đối tác BloomNow</p>
+        <h1 class="text-3xl sm:text-5xl font-serif text-[#000000] leading-tight">Đồng hành cùng mạng lưới tiệm bánh &amp; hoa thủ công</h1>
+        <p class="text-xs sm:text-sm text-[#555555] leading-relaxed">
+          Quản lý mẻ hàng theo giờ, cài Giá Sàn Mù bảo vệ biên lợi nhuận, theo dõi đối soát sau phí sàn và tiếp cận đơn tiệc trà doanh nghiệp B2B.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2.5 shrink-0">
+        <a href="login.html?tab=partner" class="px-5 py-3 text-xs uppercase tracking-wider font-medium bg-[#000000] text-white hover:bg-[#333333] rounded-full transition-colors">
+          Nộp hồ sơ mở tiệm
+        </a>
+        <a href="seller.html" class="px-5 py-3 text-xs uppercase tracking-wider font-medium border border-[#000000] text-[#000000] hover:bg-[#F5F5F5] rounded-full transition-colors">
+          Đăng nhập Seller
+        </a>
+      </div>
+    </section>
+
+    <!-- 3-step B2B & Partner cards -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+      <div class="border border-[#E4E4E4] rounded-2xl p-6 bg-white space-y-2.5 flex flex-col">
+        <span class="text-[10px] uppercase tracking-wider text-[#6B6B6B] font-semibold">Cửa hàng mới</span>
+        <h2 class="text-xl font-serif text-[#000000]">Xét duyệt &amp; cấp tài khoản riêng</h2>
+        <p class="text-[#555555] leading-relaxed flex-1">Điền thông tin cửa hàng, email và mật khẩu dự kiến. Sau khi chủ sàn duyệt, tiệm đăng nhập ngay vào Seller Portal để quản lý sản phẩm và lợi nhuận.</p>
+        <a href="login.html?tab=partner" class="font-semibold text-[#000000] underline underline-offset-4 pt-2">Đăng ký mở gian hàng →</a>
+      </div>
+      <div class="border border-[#E4E4E4] rounded-2xl p-6 bg-white space-y-2.5 flex flex-col">
+        <span class="text-[10px] uppercase tracking-wider text-[#6B6B6B] font-semibold">Doanh nghiệp B2B</span>
+        <h2 class="text-xl font-serif text-[#000000]">Tài khoản công ty &amp; hóa đơn VAT</h2>
+        <p class="text-[#555555] leading-relaxed flex-1">Đăng ký tài khoản người mua loại Doanh nghiệp, gửi MST và email kế toán để tổng hợp bảng kê hóa đơn VAT tập trung cuối tháng.</p>
+        <a href="login.html?tab=register&type=business" class="font-semibold text-[#000000] underline underline-offset-4 pt-2">Đăng ký tài khoản B2B →</a>
+      </div>
+      <div class="border border-[#E4E4E4] rounded-2xl p-6 bg-white space-y-2.5 flex flex-col">
+        <span class="text-[10px] uppercase tracking-wider text-[#6B6B6B] font-semibold">Quản trị hệ thống</span>
+        <h2 class="text-xl font-serif text-[#000000]">Duyệt đối tác, giá &amp; khuyến mãi</h2>
+        <p class="text-[#555555] leading-relaxed flex-1">Chủ sở hữu sàn kiểm soát hàng chờ duyệt tiệm mới, sản phẩm mới, công thức trượt giá động, voucher và tài khoản người mua.</p>
+        <a href="admin.html" class="font-semibold text-[#000000] underline underline-offset-4 pt-2">Vào Admin Portal →</a>
+      </div>
+    </section>
+
+    <!-- Commission Tiers & Calculator -->
+    <section id="calculator" class="border border-[#E4E4E4] rounded-2xl p-6 space-y-5 bg-white text-xs scroll-mt-24">
+      <div>
+        <p class="text-[10px] uppercase tracking-wider text-[#6B6B6B]">Chính sách hoa hồng minh bạch</p>
+        <h2 class="text-2xl font-serif text-[#000000] mt-0.5">Lộ trình giảm phí sàn &amp; bộ tính tiết kiệm</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl border border-[#E4E4E4] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-wider text-[#6B6B6B] font-semibold">Khởi hành</span>
+            <span class="text-2xl font-serif tabular-nums">12%</span>
+          </div>
+          <div class="text-[11px] text-[#6B6B6B]">0-3 tháng • dưới 150 đơn/tháng</div>
+          <ul class="space-y-1.5 text-[11.5px] pt-2 border-t border-[#F0F0F0]">
+            <li>• Mở gian hàng và tồn kho theo mẻ</li>
+            <li>• Khóa mẫu Soft-Lock 10 phút</li>
+            <li>• Trả trước 100% chống bom hàng</li>
+          </ul>
+        </div>
+        <div class="p-5 rounded-2xl border border-[#000000]/40 bg-[#FAFAFA] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-wider font-semibold">Đồng hành</span>
+            <span class="text-2xl font-serif tabular-nums">8.5%</span>
+          </div>
+          <div class="text-[11px] text-[#555555]">3-12 tháng • từ 150 đơn hoặc 80 khách mới</div>
+          <ul class="space-y-1.5 text-[11.5px] pt-2 border-t border-[#E4E4E4]">
+            <li>• Giảm ngay 3.5% phí sàn</li>
+            <li>• Tặng gói quay video 12s &amp; chụp ảnh quầy</li>
+            <li>• Ưu tiên đẩy Top bán kính 3 km</li>
+          </ul>
+        </div>
+        <div class="p-5 rounded-2xl border-2 border-[#000000] bg-[#F5F5F5] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-wider font-semibold">Chiến lược</span>
+            <span class="text-2xl font-serif tabular-nums">5.5%</span>
+          </div>
+          <div class="text-[11px] text-[#333333]">Từ 12 tháng • từ 400 đơn hoặc 250 khách mới</div>
+          <ul class="space-y-1.5 text-[11.5px] pt-2 border-t border-[#D9D9D9]">
+            <li>• Giảm sâu 6.5% phí sàn</li>
+            <li>• Miễn phí banner dịp 14/2, 8/3, 20/10</li>
+            <li>• Ưu tiên phân bổ đơn B2B &amp; tài trợ 50% bao bì</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-[#FAFAFA] border border-[#E4E4E4] rounded-2xl p-4 space-y-4">
+        <div class="font-semibold text-xs uppercase tracking-wider">Bộ tính nhanh phí sàn</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <div class="flex justify-between mb-1">
+              <label class="text-[11px] text-[#6B6B6B]">Thời gian đồng hành</label>
+              <span id="calcMonthsVal" class="font-mono font-semibold">8 tháng</span>
+            </div>
+            <input id="calcMonths" type="range" min="1" max="24" value="8" oninput="updatePartnerCalculator()" class="w-full accent-[#000000]" />
+          </div>
+          <div>
+            <div class="flex justify-between mb-1">
+              <label class="text-[11px] text-[#6B6B6B]">Đơn trung bình / tháng</label>
+              <span id="calcOrdersVal" class="font-mono font-semibold">220 đơn</span>
+            </div>
+            <input id="calcOrders" type="range" min="30" max="600" step="10" value="220" oninput="updatePartnerCalculator()" class="w-full accent-[#000000]" />
+          </div>
+          <div>
+            <div class="flex justify-between mb-1">
+              <label class="text-[11px] text-[#6B6B6B]">Khách mới thu hút</label>
+              <span id="calcNewCustVal" class="font-mono font-semibold">110 khách</span>
+            </div>
+            <input id="calcNewCust" type="range" min="10" max="400" step="10" value="110" oninput="updatePartnerCalculator()" class="w-full accent-[#000000]" />
+          </div>
+        </div>
+        <div id="partnerCalcResult" class="bg-white border border-[#E4E4E4] rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center"></div>
+      </div>
+    </section>
+
+    <!-- Seasonal Chart Preview -->
+    <section class="border border-[#E4E4E4] rounded-2xl p-6 space-y-4 bg-white text-xs">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <p class="text-[10px] uppercase tracking-wider text-[#6B6B6B]">Dữ liệu minh họa TP.HCM</p>
+          <h2 class="text-2xl font-serif text-[#000000] mt-0.5">Thống kê nhu cầu khách hàng theo mùa</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="renderSeasonalStats('all')" data-season="all" class="season-btn px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#000000] text-white">Cả năm</button>
+          <button type="button" onclick="renderSeasonalStats('q1')" data-season="q1" class="season-btn px-3 py-1.5 rounded-full text-[11px] font-medium bg-white text-[#6B6B6B] border border-[#E4E4E4]">Q1 • 14/2 &amp; 8/3</button>
+          <button type="button" onclick="renderSeasonalStats('q2')" data-season="q2" class="season-btn px-3 py-1.5 rounded-full text-[11px] font-medium bg-white text-[#6B6B6B] border border-[#E4E4E4]">Q2 • Hè</button>
+          <button type="button" onclick="renderSeasonalStats('q3')" data-season="q3" class="season-btn px-3 py-1.5 rounded-full text-[11px] font-medium bg-white text-[#6B6B6B] border border-[#E4E4E4]">Q3 • Trung Thu &amp; 20/10</button>
+          <button type="button" onclick="renderSeasonalStats('q4')" data-season="q4" class="season-btn px-3 py-1.5 rounded-full text-[11px] font-medium bg-white text-[#6B6B6B] border border-[#E4E4E4]">Q4 • Cuối năm</button>
+        </div>
+      </div>
+      <div id="seasonalStatsBody" class="space-y-4"></div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="app-overlays"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ticker-engine.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages/partner.js"></script>
+</body>
+</html>

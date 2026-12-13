@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xưởng Tự Thiết Kế | BloomNow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+</head>
+<body class="bg-[#FFFFFF] text-[#000000]">
+  <div id="app-header"></div>
+
+
+  <main class="max-w-7xl mx-auto px-3.5 sm:px-6 space-y-6 page-shell">
+    <div class="space-y-2 max-w-2xl">
+      <p class="text-[11px] uppercase tracking-[0.14em] text-[#6B6B6B]">Minh bạch 100% đơn giá cấu thành</p>
+      <h1 class="text-3xl sm:text-4xl font-serif text-[#000000]">Xưởng Tự Thiết Kế Hoa &amp; Bánh</h1>
+      <p class="text-xs sm:text-sm text-[#555555]">Tự chọn từng bông hoa hoặc từng lớp kem, bánh. Hóa đơn cập nhật trực tiếp theo thời gian thực và hỗ trợ đặt cọc 50%.</p>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E4E4]">
+      <div class="flex gap-6">
+        <button id="custTabFlower" type="button" onclick="switchCustomizerMode('flower')" class="px-2 pb-3 text-xs font-semibold border-b-2 border-[#000000] text-[#000000]">
+          Tự bó hoa (Chọn từng bông)
+        </button>
+        <button id="custTabCake" type="button" onclick="switchCustomizerMode('cake')" class="px-2 pb-3 text-xs font-semibold border-b-2 border-transparent text-[#6B6B6B] hover:text-[#000000]">
+          Tự dựng bánh kem (Chọn từng lớp)
+        </button>
+      </div>
+      <div class="pb-2.5 flex items-center gap-2 text-xs">
+        <label for="custShopSelect" class="text-[#6B6B6B]">Tiệm thực hiện:</label>
+        <select id="custShopSelect" onchange="renderCustomizerBody()" class="px-3.5 py-1.5 bg-white border border-[#E4E4E4] rounded-full text-xs font-semibold"></select>
+      </div>
+    </div>
+
+    <div id="customizerBody"></div>
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="app-overlays"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ticker-engine.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages/studio.js"></script>
+</body>
+</html>

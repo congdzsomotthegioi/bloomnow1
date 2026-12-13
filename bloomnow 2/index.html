@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloomNow | Hoa Tươi, Bánh Ra Lò Theo Mẻ & Quà Thủ Công Gần Bạn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+</head>
+<body class="bg-[#FFFFFF] text-[#000000]">
+  <div id="app-header"></div>
+
+
+  <!-- Editorial Hero Slideshow -->
+  <section class="lf-hero relative overflow-hidden">
+    <div class="lf-hero-slider" aria-hidden="true">
+      <div id="lfHeroTrack" class="lf-hero-track">
+        <div class="lf-hero-slide" style="background-image:url('https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1800&q=80')"></div>
+        <div class="lf-hero-slide" style="background-image:url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1800&q=80')"></div>
+        <div class="lf-hero-slide" style="background-image:url('https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1800&q=80')"></div>
+        <div class="lf-hero-slide" style="background-image:url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1800&q=80')"></div>
+        <div class="lf-hero-slide" style="background-image:url('https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1800&q=80')"></div>
+      </div>
+      <div class="lf-hero-overlay"></div>
+    </div>
+
+    <div id="lfHeroDots" class="lf-hero-dots" aria-label="Chuyển ảnh nền">
+      <button type="button" onclick="goToHeroSlide(0)" class="lf-hero-dot active" aria-label="Ảnh 1"></button>
+      <button type="button" onclick="goToHeroSlide(1)" class="lf-hero-dot" aria-label="Ảnh 2"></button>
+      <button type="button" onclick="goToHeroSlide(2)" class="lf-hero-dot" aria-label="Ảnh 3"></button>
+      <button type="button" onclick="goToHeroSlide(3)" class="lf-hero-dot" aria-label="Ảnh 4"></button>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 pt-44 pb-10 sm:pt-64 sm:pb-14 relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div class="space-y-4 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="inline-flex items-center gap-2 font-medium px-3 py-1 rounded-full border">
+              <span class="w-2 h-2 rounded-full bg-white live-dot"></span>
+              Vừa ra lò quanh <strong id="stripDistrictName" class="underline underline-offset-2">Quận Bình Thạnh</strong>
+            </span>
+            <span class="inline-flex items-center px-2.5 py-1 text-[11px] rounded-full border">
+              <span id="heroShopCount">4</span> tiệm thủ công đang mở mẻ
+            </span>
+          </div>
+
+          <h1 class="font-serif text-white leading-tight">
+            Bánh nóng ra lò &amp; hoa tươi vừa cắm,<br class="hidden sm:inline" />
+            <span>giao hỏa tốc 15–60 phút</span> từ tiệm sát bên bạn.
+          </h1>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="explore.html" class="px-6 py-3 rounded-full text-xs uppercase tracking-wider font-medium bg-white !text-black hover:bg-[#EAEAEA] transition-colors">
+              Khám phá thực đơn
+            </a>
+            <a href="studio.html" class="px-6 py-3 rounded-full text-xs uppercase tracking-wider font-medium border border-white/60 !text-white hover:bg-white/10 transition-colors">
+              Tự thiết kế hoa / bánh
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:max-w-md w-full space-y-2.5">
+          <div class="flex items-center justify-between text-[11px] uppercase tracking-wider">
+            <span>Tiệm đối tác gần nhất</span>
+            <span class="normal-case opacity-85">Xem hồ sơ tiệm →</span>
+          </div>
+          <div id="quickShopsRow" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Announcement Marquee -->
+  <div class="lf-strip">
+    <div class="lf-track">
+      <div class="lf-grp">
+        <span>Tồn kho thời gian thực theo từng mẻ bánh &amp; bó hoa</span>
+        <span>100% ảnh chụp thật tại tiệm • Khóa mẫu độc bản 10 phút khi thanh toán</span>
+        <span>Áp mã <strong>CUOINGAY20</strong> giảm 20% cuối ngày</span>
+      </div>
+      <div class="lf-grp" aria-hidden="true">
+        <span>Tồn kho thời gian thực theo từng mẻ bánh &amp; bó hoa</span>
+        <span>100% ảnh chụp thật tại tiệm • Khóa mẫu độc bản 10 phút khi thanh toán</span>
+        <span>Áp mã <strong>CUOINGAY20</strong> giảm 20% cuối ngày</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-3.5 sm:px-6 space-y-16 page-shell">
+    <!-- 1. Occasions -->
+    <section class="space-y-6">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.14em] text-[#6B6B6B]">Bộ sưu tập theo dịp</p>
+          <h2 class="text-3xl font-serif text-[#000000] mt-1">Chọn nhanh cho đúng khoảnh khắc</h2>
+        </div>
+        <a href="explore.html" class="text-xs font-medium text-[#000000] hover:underline underline-offset-4 shrink-0">Xem tất cả →</a>
+      </div>
+      <div id="homeOccasionsGrid" class="bn-grid-4"></div>
+    </section>
+
+    <!-- 2. Freshest 8 Batches -->
+    <section class="space-y-6">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.14em] text-[#6B6B6B]">Vừa ra lò &amp; vừa cắm</p>
+          <h2 class="text-3xl font-serif text-[#000000] mt-1">Mẻ mới sẵn sàng giao ngay</h2>
+        </div>
+        <a href="explore.html" class="text-xs font-medium text-[#000000] hover:underline underline-offset-4 shrink-0">
+          Xem tất cả <span id="homeAllCount">24</span> sản phẩm →
+        </a>
+      </div>
+      <div id="homeFreshGrid" class="bn-grid-4"></div>
+    </section>
+
+    <!-- 3. Customizer Studio Feature Split -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <a href="studio.html?mode=flower" class="group border border-[#E4E4E4] hover:border-[#000000] rounded-2xl overflow-hidden bg-white grid grid-cols-1 sm:grid-cols-12 transition-colors">
+        <div class="sm:col-span-5 aspect-[4/3] sm:aspect-auto overflow-hidden bg-[#F5F5F5]">
+          <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80" alt="Tự bó hoa" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        </div>
+        <div class="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <p class="text-[10px] uppercase tracking-[0.16em] text-[#6B6B6B]">Xưởng Tự Thiết Kế</p>
+            <h3 class="text-2xl font-serif text-[#000000]">Tự bó hoa theo từng cành</h3>
+            <p class="text-xs text-[#555555] leading-relaxed">Công khai đơn giá từng bông hồng, tulip, lá đệm, giấy gói và công cắm cố định. Không phí ẩn.</p>
+          </div>
+          <span class="text-xs font-semibold text-[#000000] underline underline-offset-4">Bắt đầu chọn hoa →</span>
+        </div>
+      </a>
+
+      <a href="studio.html?mode=cake" class="group border border-[#E4E4E4] hover:border-[#000000] rounded-2xl overflow-hidden bg-white grid grid-cols-1 sm:grid-cols-12 transition-colors">
+        <div class="sm:col-span-5 aspect-[4/3] sm:aspect-auto overflow-hidden bg-[#F5F5F5]">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="Tự dựng bánh" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        </div>
+        <div class="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <p class="text-[10px] uppercase tracking-[0.16em] text-[#6B6B6B]">Xưởng Tự Thiết Kế</p>
+            <h3 class="text-2xl font-serif text-[#000000]">Tự dựng bánh kem từng lớp</h3>
+            <p class="text-xs text-[#555555] leading-relaxed">Chọn kích thước, vị cốt bánh, lớp kem mứt và topping trang trí với bảng tính giá minh bạch theo thời gian thực.</p>
+          </div>
+          <span class="text-xs font-semibold text-[#000000] underline underline-offset-4">Bắt đầu dựng bánh →</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- 4. Live Freshness Decay Preview -->
+    <section class="space-y-6">
+      <div class="bg-[#000000] text-white rounded-2xl px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-[#CFCFCF]">
+            <span class="w-1.5 h-1.5 rounded-full bg-white live-dot"></span>
+            Sàn Trượt Giá Nhiệt Độ
+          </div>
+          <h2 class="text-2xl font-serif text-white">Sắp bước sang nhịp giảm giá kế tiếp</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button type="button" onclick="simulateDecayStep()" class="px-4 py-2 rounded-full text-xs font-medium bg-white text-black hover:bg-[#E5E5E5] transition-colors">
+            Tua nhanh 1 nhịp (Demo)
+          </button>
+          <a href="ticker.html" class="px-4 py-2 rounded-full text-xs font-medium border border-white/30 text-white hover:bg-white/10 transition-colors">
+            Vào sàn &amp; sổ lệnh →
+          </a>
+        </div>
+      </div>
+      <div id="homeTickerGrid" class="bn-grid-4"></div>
+    </section>
+
+    <!-- 5. Partner Shops -->
+    <section class="space-y-6">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.14em] text-[#6B6B6B]">Mạng lưới địa phương</p>
+          <h2 class="text-3xl font-serif text-[#000000] mt-1">Tiệm đối tác quanh bạn</h2>
+        </div>
+        <a href="partner.html" class="text-xs font-medium text-[#000000] hover:underline underline-offset-4 shrink-0">Trở thành đối tác →</a>
+      </div>
+      <div id="homeShopsGrid" class="bn-grid-4"></div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="app-overlays"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ticker-engine.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages/home.js"></script>
+</body>
+</html>

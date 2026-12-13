@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sàn Trượt Giá Live | BloomNow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+</head>
+<body class="bg-[#FFFFFF] text-[#000000]">
+  <div id="app-header"></div>
+
+
+  <main class="max-w-7xl mx-auto px-3.5 sm:px-6 space-y-8 page-shell">
+    <div id="freshnessTickerBar" class="bg-[#000000] text-white rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div class="space-y-2.5 max-w-2xl">
+        <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-[#CFCFCF]">
+          <span class="w-2 h-2 rounded-full bg-white live-dot"></span>
+          Dynamic Freshness Pricing
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-serif text-white">Sàn Trượt Giá Nhiệt Độ</h1>
+        <p id="tickerFormulaDesc" class="text-xs sm:text-sm text-[#D4D4D4] leading-relaxed">
+          Giá tự động điều chỉnh theo độ tươi thực tế (Bánh nóng trượt nhanh 12 phút, Bánh lạnh trượt đều 35 phút, Hoa tươi trượt cuối ngày). Có Giá Sàn Mù bảo vệ tiệm và Phanh Bật Giá đóng băng 20 phút ngay khi có người chốt.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <button type="button" onclick="simulateDecayStep()" class="px-5 py-2.5 rounded-full text-xs font-medium bg-white text-black hover:bg-[#E5E5E5] transition-colors">
+          Tua nhanh 1 nhịp trượt giá (Demo)
+        </button>
+        <a href="#limit-orders" class="px-4 py-2.5 rounded-full text-xs font-medium border border-white/30 text-white hover:bg-white/10 transition-colors">
+          Sổ lệnh chờ (<span data-limit-badge class="tabular-nums">0</span>)
+        </a>
+      </div>
+    </div>
+
+    <div id="tickerStatsRow" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button type="button" onclick="setCurveFilter('all')" data-curve="all" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-[#000000] text-white border border-[#000000]">Tất cả đường cong</button>
+        <button type="button" onclick="setCurveFilter('heat')" data-curve="heat" class="cat-pill px-4 py-2 rounded-full text-xs font-medium bg-white text-[#555555] border border-[#E4E4E4] hover:border-[#000000]">Bánh nóng (12 phút)</button>
+        <button type="button" onclick="setCurveFilter('chilled')" data-curve="chilled" class="cat-pill px-4 py-2 rounded-full text-xs font-medium bg-white text-[#555555] border border-[#E4E4E4] hover:border-[#000000]">Bánh lạnh &amp; Đồ uống (35 phút)</button>
+        <button type="button" onclick="setCurveFilter('floral')" data-curve="floral" class="cat-pill px-4 py-2 rounded-full text-xs font-medium bg-white text-[#555555] border border-[#E4E4E4] hover:border-[#000000]">Hoa tươi (60 phút)</button>
+      </div>
+      <span class="text-xs text-[#6B6B6B]">Sắp xếp theo mẻ gần nhịp giảm nhất</span>
+    </div>
+
+    <div id="tickerProductGrid" class="bn-grid-4"></div>
+
+    <section id="limit-orders" class="pt-10 border-t border-[#E4E4E4] space-y-4 scroll-mt-24">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.14em] text-[#6B6B6B]">Khớp lệnh tự động</p>
+          <h2 class="text-2xl sm:text-3xl font-serif text-[#000000] mt-1">Sổ Lệnh Chờ của bạn</h2>
+        </div>
+        <button type="button" onclick="simulateDecayStep()" class="px-4 py-2 text-xs font-medium border border-[#000000] rounded-full hover:bg-[#000000] hover:text-white transition-colors">
+          Thử tua nhịp để kiểm tra khớp lệnh
+        </button>
+      </div>
+      <div id="limitOrdersList" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="app-overlays"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ticker-engine.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages/ticker.js"></script>
+</body>
+</html>
